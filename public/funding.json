@@ -1,0 +1,68 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.0.0",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Aditya Panigrahi",
+    "email": "aditya@atomctrl.com",
+    "phone": "",
+    "description": "I'm 18 and the founder of Atom Ctrl, an AI research lab developing action-conditioned world models for robotic manipulation. I created and maintain WAM-0.1, an open robotics dataset and research toolkit.",
+    "webpageUrl": {
+      "url": "https://www.atomctrl.com",
+      "wellKnown": ""
+    }
+  },
+  "projects": [
+    {
+      "guid": "wam-0-1",
+      "name": "WAM-0.1 (World Action Model Dataset)",
+      "description": "WAM-0.1 is an open dataset of simulated Panda robot interactions from RoboSuite and RoboCasa, with synchronized RGB/depth observations, robot states, and 7D actions for learning world models. It supports one-step prediction and long-horizon subgoal prediction. It has 262 Hugging Face downloads (reported November 20, 2026). The next phase will collect real-world arm interactions and release aligned images, videos, and control data in a more accessible, compressed format. Project code is AGPL-3.0; dataset and upstream assets may have separate licensing terms.",
+      "webpageUrl": {
+        "url": "https://huggingface.co/datasets/atomctrl/wam-0.1",
+        "wellKnown": ""
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/adityapp1213/Wam-0.1",
+        "wellKnown": ""
+      },
+      "licenses": [
+        "spdx:AGPL-3.0"
+      ],
+      "tags": [
+        "robotics",
+        "world-models",
+        "robot-learning",
+        "datasets",
+        "simulation",
+        "robot-manipulation",
+        "open-source",
+        "machine-learning"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "funding-contact",
+        "type": "other",
+        "address": "aditya@atomctrl.com",
+        "description": "Email me to arrange a grant, sponsorship, or in-kind compute/hardware support."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "real-world-expansion",
+        "status": "active",
+        "name": "WAM-0.1 real-world expansion",
+        "description": "Seeking $2,000 in one-time funding to build a laptop-controlled robot arm ($750), add cameras and calibration hardware ($350), cover GPU compute and storage ($500), and record, align, compress, and publish real-world image, video, and robot-action data ($400).",
+        "amount": 2000,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "funding-contact"
+        ]
+      }
+    ]
+  }
+}
