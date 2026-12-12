@@ -127,6 +127,43 @@ test("Clerk profile sync selects the primary email, including email-less users",
   assert.equal(profileFromEvent(user).clerkUpdatedAt, 2000);
 });
 
+test("Neon IPv4 routing is opt-in, database-scoped, and reuses its client", () => {
+  const previousUrl = process.env.DATABASE_URL;
+  const previousIpv4 = process.env.NEON_FORCE_IPV4;
+  process.env.DATABASE_URL = "postgresql://test:secret@example.invalid/test";
+  try {
+    for (const enabled of [false, true]) {
+      if (enabled) process.env.NEON_FORCE_IPV4 = "true";
+      else delete process.env.NEON_FORCE_IPV4;
+      const calls = [];
+      const agents = [];
+      const client = {};
+      const { getDatabase } = loadSource("db/index.ts", {
+        "server-only": {},
+        "@neondatabase/serverless": { neon: (url, options) => { calls.push({ url, options }); return {}; } },
+        "drizzle-orm/neon-http": { drizzle: () => client },
+        undici: { Agent: class { constructor(options) { this.options = options; agents.push(this); } } },
+      });
+      assert.equal(calls.length, 0, "public routes must not initialize the database");
+      assert.equal(getDatabase(), client);
+      assert.equal(getDatabase(), client);
+      assert.equal(calls.length, 1);
+      assert.equal(agents.length, enabled ? 1 : 0);
+      if (enabled) {
+        assert.equal(calls[0].options.fetchOptions.dispatcher, agents[0]);
+        assert.deepEqual(agents[0].options, { connect: { family: 4 } });
+      } else {
+        assert.equal(calls[0].options, undefined);
+      }
+    }
+  } finally {
+    if (previousUrl === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = previousUrl;
+    if (previousIpv4 === undefined) delete process.env.NEON_FORCE_IPV4;
+    else process.env.NEON_FORCE_IPV4 = previousIpv4;
+  }
+});
+
 test("user upserts reject stale events and deletion removes profile fields", async () => {
   let values, conflict;
   const db = { insert: () => ({ values: (input) => { values = input; return { onConflictDoUpdate: (config) => { conflict = config; } }; } }) };

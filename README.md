@@ -146,6 +146,9 @@ Set these variables in your ignored `.env.local`:
 
 - `DATABASE_URL`: Neon Postgres connection string (pooled for application traffic).
 - `DATABASE_URL_UNPOOLED`: direct connection string for migrations.
+- `NEON_FORCE_IPV4=true`: optional database-only workaround in `.env.local` if
+  Neon's HTTP connection times out on an IPv6 route. Leave unset on networks
+  where the default connection works. Restart the development server after changing it.
 - `CLERK_WEBHOOK_SIGNING_SECRET`: signing secret for your Clerk webhook endpoint.
 
 Run `npm run db:migrate`, then `npm run db:sync-users` to backfill existing Clerk
