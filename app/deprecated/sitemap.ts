@@ -6,19 +6,19 @@ import { SITE_URL } from "@/lib/seo";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: SITE_URL,
+      url: `${SITE_URL}/deprecated`,
       lastModified: "2026-07-04",
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${SITE_URL}/research`,
+      url: `${SITE_URL}/deprecated/research`,
       lastModified: "2026-07-04",
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/team`,
+      url: `${SITE_URL}/deprecated/team`,
       lastModified: "2026-07-04",
       changeFrequency: "monthly",
       priority: 0.85,
@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
     }),
     ...faqItems.map((item) => ({
-      url: `${SITE_URL}/faq/${item.slug}`,
+      url: `${SITE_URL}/deprecated/faq/${item.slug}`,
       lastModified: "2026-07-04",
       changeFrequency: "monthly" as const,
       priority: 0.6,

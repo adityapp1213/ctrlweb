@@ -5,7 +5,7 @@ import { SimpleTeamCards } from "@/components/simple-team-cards";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  path: "/team",
+  path: "/deprecated/team",
   title: "Team",
   description:
     "Meet the people building atom ctrl and its research into world thinking machines.",

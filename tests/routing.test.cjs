@@ -6,10 +6,10 @@ const { proxy } = loadTypeScript("proxy.ts");
 
 test("legacy lab URLs redirect to real public paths and preserve query strings", () => {
   for (const [url, destination] of [
-    ["https://lab.atomctrl.com/", "https://atomctrl.com/"],
-    ["https://lab.atomctrl.com/research?from=lab", "https://atomctrl.com/research?from=lab"],
-    ["https://atomctrl.com/lab/research", "https://atomctrl.com/research"],
-    ["https://atomctrl.com/lab", "https://atomctrl.com/"],
+    ["https://lab.atomctrl.com/", "https://atomctrl.com/deprecated"],
+    ["https://lab.atomctrl.com/research?from=lab", "https://atomctrl.com/deprecated/research?from=lab"],
+    ["https://atomctrl.com/lab/research", "https://atomctrl.com/deprecated/research"],
+    ["https://atomctrl.com/lab", "https://atomctrl.com/deprecated"],
   ]) {
     const response = proxy(new NextRequest(url));
     assert.equal(response.headers.get("location"), destination);

@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: SITE_NAME,
     short_name: SITE_NAME,
     description: SITE_DESCRIPTION,
-    start_url: "/",
+    start_url: "/deprecated",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#f7f7f5",

@@ -17,7 +17,7 @@ export default function NotFound() {
         className="not-found-mark relative text-[clamp(6rem,20vw,12rem)] leading-none"
       />
       <p className="not-found-message">This page could not be found.</p>
-      <Link className="not-found-home-link text-sm underline underline-offset-4 transition-colors" href="/">
+      <Link className="not-found-home-link text-sm underline underline-offset-4 transition-colors" href="/deprecated">
         ← back to home
       </Link>
     </main>

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const item = getFaqItem((await params).slug);
   if (!item) return {};
   return createPageMetadata({
-    path: `/faq/${item.slug}`,
+    path: `/deprecated/faq/${item.slug}`,
     title: item.title,
     description: item.description,
     keywords: item.keywords,
@@ -26,7 +26,7 @@ export default async function FaqPage({ params }: { params: Promise<{ slug: stri
   const item = getFaqItem((await params).slug);
   if (!item) notFound();
 
-  const pageUrl = absoluteUrl(`/faq/${item.slug}`);
+  const pageUrl = absoluteUrl(`/deprecated/faq/${item.slug}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -47,7 +47,7 @@ export default async function FaqPage({ params }: { params: Promise<{ slug: stri
             <p className="simple-site-number">FAQ</p>
             <h1>{item.title}</h1>
             <p className="faq-page-answer">{item.answer}</p>
-            <Link className="simple-site-text-link" href={`/#${item.slug}`}>
+            <Link className="simple-site-text-link" href={`/deprecated#${item.slug}`}>
               back to the questions <span aria-hidden="true" />
             </Link>
           </article>

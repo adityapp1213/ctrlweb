@@ -10,7 +10,9 @@ export function proxy(request: NextRequest) {
   const isLabPath = url.pathname === "/lab" || url.pathname.startsWith("/lab/");
   if (hostname === "lab.atomctrl.com" || isLabPath) {
     const target = new URL(SITE_URL);
-    target.pathname = isLabPath ? url.pathname.slice(4) || "/" : url.pathname;
+    const path = isLabPath ? url.pathname.slice(4) || "/" : url.pathname;
+    target.pathname = path === "/" ? "/deprecated"
+      : /^\/(ctrl|research|team|faq)(\/|$)/.test(path) ? `/deprecated${path}` : path;
     target.search = url.search;
     return NextResponse.redirect(target);
   }

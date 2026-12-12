@@ -23,7 +23,7 @@ export const blogArticles = {
     heroImageSrc: "/assets/blog-cards/1.png",
     heroImageAlt: "Monarch research card",
     seo: {
-      path: "/research/monarch",
+      path: "/deprecated/research/monarch",
       title: "monarch: thought-grounded multimodal intelligence",
       description:
         "monarch is atom ctrl's architecture for turning multimodal experience into structured thought, memory, specialist processing, reasoning, and output.",
@@ -72,7 +72,7 @@ export const blogArticles = {
     heroImageSrc: "/assets/blog-cards/2.2.png",
     heroImageAlt: "Interaction system research card",
     seo: {
-      path: "/research/interaction-systems",
+      path: "/deprecated/research/interaction-systems",
       title: "interaction systems: how voice becomes a real conversation",
       description:
         "atom ctrl's interaction architecture preserves turn state, forms partial understanding early, and begins shaping a response while a conversation is still active.",
@@ -95,7 +95,7 @@ export const blogArticles = {
     heroImageSrc: "/assets/blog-cards/3.png",
     heroImageAlt: "Godel model research card",
     seo: {
-      path: "/research/godel-model",
+      path: "/deprecated/research/godel-model",
       title: "godel 1.6: a hybrid local-cloud llm architecture",
       description:
         "godel 1.6 is an atom ctrl architecture that handles routine work locally and routes complex tasks to cloud specialists only when required.",
@@ -118,7 +118,7 @@ export const blogArticles = {
     heroImageSrc: "/assets/blog-cards/4.png",
     heroImageAlt: "Scaling synthetic data research card",
     seo: {
-      path: "/research/scaling-synthetic-data",
+      path: "/deprecated/research/scaling-synthetic-data",
       title: "scaling synthetic data",
       description:
         "atom ctrl explores using llama-3 to turn raw web text into cleaner, structured synthetic training data for compact language models.",
@@ -142,7 +142,7 @@ export const blogArticles = {
     heroImageAlt: "WAM-0.1 dataset research card",
     heroMetaClassName: "simple-blog-hero-meta-wam",
     seo: {
-      path: "/research/wam-0-1-dataset",
+      path: "/deprecated/research/wam-0-1-dataset",
       title: "WAM-0.1 Dataset: Action-Conditioned Robotics Data for H-JEPA",
       description:
         "WAM-0.1 is a 150 GB RoboSuite and RoboCasa dataset for H-JEPA research on action-conditioned prediction, robot learning, and world models.",

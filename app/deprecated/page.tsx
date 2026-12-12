@@ -27,7 +27,7 @@ export default function Home() {
               <p>Our work starts with a simple question: what should intelligence feel like in the physical world?</p>
               <p className="simple-site-supporting-note">
                 Our WAM-0.1 dataset contains 300,029 physical transitions for
-                studying action and change. <a href="/research/wam-0-1-dataset">Explore the dataset <span aria-hidden="true" /></a>.
+                studying action and change. <a href="/deprecated/research/wam-0-1-dataset">Explore the dataset <span aria-hidden="true" /></a>.
               </p>
             </div>
 
@@ -74,7 +74,7 @@ export default function Home() {
               </p>
               <p className="simple-site-supporting-note">
                 The model is still under development. Read our research on other
-                topics <a href="/research">here <span aria-hidden="true" /></a>.
+                topics <a href="/deprecated/research">here <span aria-hidden="true" /></a>.
               </p>
             </section>
 
@@ -148,7 +148,7 @@ export default function Home() {
                 World Action Models for robotics and automation, where actions
                 have observable effects that a model can learn to predict.
               </p>
-              <a className="simple-site-text-link" href="/research/monarch">
+              <a className="simple-site-text-link" href="/deprecated/research/monarch">
                 read about Project Monarch <span aria-hidden="true" />
               </a>
             </section>

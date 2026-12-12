@@ -10,7 +10,7 @@ const { getBlogArticle } = loadTypeScript("lib/blog-article.ts");
 const { BlogBody } = loadTypeScript("components/blog/blog-body.tsx");
 const { blogArticles, researchOrder } = loadTypeScript("lib/research.ts");
 const { createLlmIndex } = loadTypeScript("lib/llms.ts");
-const sitemap = loadTypeScript("app/sitemap.ts").default;
+const sitemap = loadTypeScript("app/deprecated/sitemap.ts").default;
 const manifest = loadTypeScript("app/manifest.ts").default;
 
 function elements(html) {

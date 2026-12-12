@@ -7,9 +7,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { CONTACT_URL } from "@/lib/seo";
 
 const navItems = [
-  { label: "Ctrl", href: "/" },
-  { label: "Research", href: "/research" },
-  { label: "Team", href: "/team" },
+  { label: "Ctrl", href: "/deprecated" },
+  { label: "Research", href: "/deprecated/research" },
+  { label: "Team", href: "/deprecated/team" },
 ];
 
 export function SimpleSiteNav({ active }: { active: string }) {
@@ -56,7 +56,7 @@ export function SimpleSiteNav({ active }: { active: string }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
       }}
     >
-      <Link href="/" aria-label="atom ctrl home" className={`simple-site-nav-brand ${GeistPixelCircle.className}`}>
+      <Link href="/deprecated" aria-label="atom ctrl home" className={`simple-site-nav-brand ${GeistPixelCircle.className}`}>
         atom
       </Link>
       <nav>

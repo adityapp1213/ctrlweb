@@ -7,8 +7,8 @@ import { CONTACT_URL } from "@/lib/seo";
 const members = [
   {
     id: "aditya",
-    route: "/team/#aditya",
-    backRoute: "/team",
+    route: "/deprecated/team#aditya",
+    backRoute: "/deprecated/team",
     name: "aditya panigrahi",
     role: "founder · chief everything officer",
     image: "/assets/chintu1.svg",
@@ -27,8 +27,8 @@ const members = [
   },
   {
     id: "anjali",
-    route: "/team/#anjali",
-    backRoute: "/team",
+    route: "/deprecated/team#anjali",
+    backRoute: "/deprecated/team",
     name: "anjali panigrahi",
     role: "adviser",
     image: "/assets/chiku2.svg",

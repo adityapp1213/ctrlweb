@@ -1,7 +1,7 @@
 import {
   BlogArticle,
   createBlogMetadata,
-} from "@/app/research/_blog-article-page";
+} from "../_blog-article-page";
 
 export const revalidate = 86400;
 

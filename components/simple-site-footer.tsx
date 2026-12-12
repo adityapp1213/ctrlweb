@@ -6,9 +6,9 @@ import { CONTACT_URL } from "@/lib/seo";
 import { PixelHoverMark } from "@/components/pixel-hover-mark";
 
 const footerLinks = [
-  { label: "Ctrl", href: "/" },
-  { label: "Research", href: "/research" },
-  { label: "Team", href: "/team" },
+  { label: "Ctrl", href: "/deprecated" },
+  { label: "Research", href: "/deprecated/research" },
+  { label: "Team", href: "/deprecated/team" },
 ];
 
 export function SimpleSiteFooter({ reveal = false }: { reveal?: boolean }) {

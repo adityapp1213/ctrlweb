@@ -120,10 +120,10 @@ export function createArticleJsonLd(article: ArticleSeo) {
     author: {
       "@type": "Person",
       name: FOUNDER_NAME,
-      url: `${SITE_URL}/team#aditya`,
+      url: `${SITE_URL}/deprecated/team#aditya`,
     },
     publisher: {
-      "@id": `${SITE_URL}/#organization`,
+      "@id": `${SITE_URL}/deprecated#organization`,
     },
     about: article.keywords,
     inLanguage: "en",

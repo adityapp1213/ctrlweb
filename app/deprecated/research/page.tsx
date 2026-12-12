@@ -5,7 +5,7 @@ import { SimpleSiteCta } from "@/components/simple-site-cta";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  path: "/research",
+  path: "/deprecated/research",
   title: "Research",
   description:
     "Research notes from atom ctrl on world models, interaction systems, and the path toward capable machines.",
