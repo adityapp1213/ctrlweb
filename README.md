@@ -28,7 +28,7 @@ Keep component styles next to the component with the same base name. Shared layo
 
 ## publishing research
 
-Keep trusted article HTML in `content/`. Register each article in `lib/research.ts` and add its slug to `researchOrder`. The research index, share cards, research sitemap and both machine-readable indexes use this registry.
+Keep trusted article HTML in `content/`. Register each article in `lib/research.ts` and add its slug to `researchOrder`. The research index, original preview images, research sitemap and both machine-readable indexes use this registry.
 
 ## how to run it
 

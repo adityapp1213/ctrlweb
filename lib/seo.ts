@@ -21,12 +21,14 @@ export function createPageMetadata({
   path,
   title,
   description,
+  image,
 }: {
   path: `/${string}`;
   title: string;
   description: string;
+  image: string;
 }): Metadata {
-  const images = [{ url: sharePath(path), alt: title, ...cardSize }];
+  const images = [{ url: absoluteUrl(image), alt: title }];
 
   return {
     title,
@@ -51,12 +53,6 @@ export function createPageMetadata({
   };
 }
 
-const cardSize = { width: 1200, height: 630 };
-
-export function sharePath(path: string) {
-  return "/share/" + (path.split("/").pop() || "home");
-}
-
 export function absoluteUrl(path: string) {
   return new URL(path, SITE_URL).toString();
 }
@@ -67,7 +63,7 @@ export function serializeJsonLd(value: unknown) {
 
 export function createArticleMetadata(article: ArticleSeo): Metadata {
   const title = article.title + " | Atom Ctrl";
-  const image = { url: absoluteUrl(sharePath(article.path)), ...cardSize, alt: article.title };
+  const image = { url: absoluteUrl(article.image), alt: article.title };
 
   return {
     authors: [{ name: FOUNDER_NAME, url: absoluteUrl("/about#aditya") }],

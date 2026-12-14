@@ -18,7 +18,7 @@ test("robots advertises only the live sitemaps and every article has a canonical
     assert.ok(entry.images.includes(SITE_URL + seo.image));
     for (const url of entry.images) assert.ok(fs.existsSync("public" + new URL(url).pathname));
     assert.ok(fs.existsSync("public" + seo.image));
-    assert.equal(meta.openGraph.images[0].url, SITE_URL + "/share/" + slug);
+    assert.equal(meta.openGraph.images[0].url, SITE_URL + seo.image);
     assert.equal(meta.twitter.images[0].url, meta.openGraph.images[0].url);
     const schema = createArticleJsonLd(seo);
     assert.equal(schema.author.url, SITE_URL + "/about#aditya");
@@ -52,8 +52,9 @@ test("built pages have working links, section references and distinct social car
       assert.ok(html.includes('name="twitter:image" content="' + card + '"'), href);
       assert.ok(!cards.has(card));
       cards.add(card);
-      const png = fs.readFileSync(".next/server/app" + new URL(card).pathname + ".body");
-      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+      const entry = xml.split("<url>").find(item => item.includes("<loc>" + href + "</loc>"));
+      assert.ok(entry.includes("<image:loc>" + card + "</image:loc>"), href);
+      if (href === SITE_URL + "/") assert.equal(card, SITE_URL + "/assets/home.png");
       function checkLink(link) {
         const url = new URL(link, href);
         if (url.origin !== SITE_URL) return;

@@ -6,6 +6,7 @@ import styles from "@/components/research/list.module.css";
 
 export const metadata = createPageMetadata({
   path: "/research",
+  image: "/assets/cards/predict-birds.png",
   title: "Robotics and AI research | Atom Ctrl",
   description: "Read our research on robot learning, the WAM-0.1 dataset, multimodal memory and synthetic data.",
 });

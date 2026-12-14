@@ -11,6 +11,7 @@ import styles from "@/components/site/shell.module.css";
 
 export const metadata = createPageMetadata({
   path: "/",
+  image: "/assets/home.png",
   title: "Atom Ctrl | Predictive world models for robotics",
   description: SITE_DESCRIPTION,
 });

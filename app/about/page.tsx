@@ -9,6 +9,7 @@ import styles from "./about.module.css";
 
 export const metadata = createPageMetadata({
   path: "/about",
+  image: "/assets/about-trees.png",
   title: "About Us | Atom Ctrl",
   description: "Meet founder Aditya Prasad Panigrahi and adviser Anjali Panigrahi. See how a machine learning blog grew into Atom Ctrl.",
 });

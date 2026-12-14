@@ -9,6 +9,7 @@ import { Pronunciation } from "./pronunciation";
 
 export const metadata = createPageMetadata({
   path: "/deicida",
+  image: terrain.src,
   title: "Initiative Deicida | Atom Ctrl",
   description: "Initiative Deicida explores how robots could map a home, predict motion and rehearse tasks using a world model.",
 });
