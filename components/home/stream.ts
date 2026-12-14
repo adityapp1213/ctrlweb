@@ -19,7 +19,8 @@ export function attachStream(player: HTMLVideoElement, onSource: () => void, onB
   }
 
   async function connect() {
-    if (!window.MediaSource?.isTypeSupported('video/mp4; codecs="avc1.640028, mp4a.40.2"')) {
+    const source = (window as Window & { ManagedMediaSource?: typeof MediaSource }).ManagedMediaSource ?? window.MediaSource;
+    if (!source?.isTypeSupported('video/mp4; codecs="avc1.640028, mp4a.40.2"')) {
       if (!player.canPlayType("application/vnd.apple.mpegurl")) return playOriginal();
       player.addEventListener("error", playOriginal, { once: true });
       player.src = playlist;

@@ -9,6 +9,24 @@
   font-size: clamp(38px, 5vw, 60px);
   letter-spacing: -.08em;
   line-height: 1;
-  pointer-events: none;
+}
+
+.intro[data-ready] {
   opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease, visibility 0s 240ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro span { animation: appear 420ms ease-out; }
+  @keyframes appear { from { opacity: .45; } }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .intro[data-ready] { transition: none; }
+}
+
+@media (scripting: none) {
+  .intro { display: none; }
 }

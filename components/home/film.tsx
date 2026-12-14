@@ -23,12 +23,28 @@ export function Film() {
     const player = video.current!;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = window.matchMedia("(max-width: 760px)");
+    const intro = document.getElementById("atom-intro")!;
+    let revealTimer = 0;
+    let bufferTimer = 0;
+    let started = performance.now();
     let attached = false;
     let revealed = false;
     let buffering = true;
+    let hasScrolled = false;
+    let scrollIntentUntil = 0;
+    let lastY = window.scrollY;
     let attempt = 0;
     let pending = false;
     let tick = 0;
+
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      clearTimeout(bufferTimer);
+      revealTimer = window.setTimeout(() => {
+        intro.setAttribute("data-ready", "");
+      }, Math.max(0, 500 - (performance.now() - started)));
+    }
 
     async function startPlayback() {
       const id = ++attempt;
@@ -37,38 +53,44 @@ export function Film() {
         await player.play().catch(error => {
           if (id !== attempt || userPaused.current) return;
           // A wheel or swipe can scroll the page without granting audio permission.
-          if (error.name !== "NotAllowedError" || player.muted) throw error;
+          if (player.muted || error.name === "NotSupportedError") throw error;
           waitingForAudio.current = true;
           player.muted = true;
           setMuted(true);
           return player.play();
         });
       } catch {
-        if (id === attempt) needsGesture.current = true;
+        if (id === attempt) {
+          needsGesture.current = true;
+          reveal();
+        }
       } finally {
         if (id === attempt) pending = false;
       }
     }
 
     function checkBuffer() {
-      if (revealed || player.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) return;
-      // Two opening segments span 12.03s before audio/video timestamp rounding.
-      if (buffering && (!player.buffered.length || player.buffered.end(0) < 11.9)) return;
-      revealed = true;
-      buffering = false;
-      clearTimeout(bufferTimer);
-      schedule();
-      window.dispatchEvent(new Event("film-ready"));
+      if (!attached || !buffering || player.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) return;
+      const position = player.currentTime;
+      const target = Math.min(position + 11.9, player.duration - .1);
+      for (let i = 0; i < player.buffered.length; i++) {
+        if (player.buffered.start(i) <= position + .1 && player.buffered.end(i) >= target) {
+          buffering = false;
+          reveal();
+          schedule();
+          return;
+        }
+      }
     }
 
     function update() {
       tick = 0;
       const { top, height, bottom } = container.getBoundingClientRect();
-      if (bottom <= 0 || top >= innerHeight) {
+      if (bottom <= 0 || top >= innerHeight || document.hidden) {
         attempt++;
         pending = false;
         player.pause();
-      } else if (attached && !buffering && player.paused && !pending && !motion.matches && !userPaused.current && !needsGesture.current) {
+      } else if (hasScrolled && attached && !buffering && player.paused && !pending && !userPaused.current && !needsGesture.current) {
         void startPlayback();
       }
       // Swap the navigation and film controls as the film crosses the sticky bar.
@@ -83,44 +105,117 @@ export function Film() {
     function schedule() {
       if (!tick) tick = requestAnimationFrame(update);
     }
+    // History restoration and anchor jumps can scroll without any user input.
+    function markScrollIntent(event: WheelEvent | TouchEvent | KeyboardEvent | PointerEvent) {
+      if (!event.isTrusted || event.defaultPrevented || hasScrolled) return;
+      if (event instanceof KeyboardEvent && !["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(event.key)) return;
+      if (event instanceof PointerEvent && event.clientX < document.documentElement.clientWidth) return;
+      scrollIntentUntil = performance.now() + 1000;
+    }
+    function onScroll() {
+      if (window.scrollY !== lastY && performance.now() < scrollIntentUntil) hasScrolled = true;
+      lastY = window.scrollY;
+      schedule();
+    }
     function restoreAudio(event: MouseEvent | KeyboardEvent) {
-      if (!waitingForAudio.current || !event.isTrusted || event.defaultPrevented) return;
+      if (!hasScrolled || !event.isTrusted || event.defaultPrevented || userPaused.current) return;
       if (event.target instanceof Element && event.target.closest("video, button, input, a, summary")) return;
       if (event instanceof KeyboardEvent && !["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(event.key)) return;
+      if (needsGesture.current && !buffering && player.paused) {
+        const { top, bottom } = container.getBoundingClientRect();
+        if (bottom <= 0 || top >= innerHeight) return;
+        needsGesture.current = false;
+        player.muted = false;
+        setMuted(false);
+        void startPlayback();
+        return;
+      }
+      if (!waitingForAudio.current) return;
       waitingForAudio.current = false;
       player.muted = false;
       setMuted(false);
     }
     const readiness = ["canplay", "playing", "progress", "loadeddata", "timeupdate"];
     for (const event of readiness) player.addEventListener(event, checkBuffer);
-    // Some native players limit preloading until playback begins.
-    const bufferTimer = window.setTimeout(() => {
-      buffering = false;
+    function onInterrupted() {
+      if (!userPaused.current && !document.hidden && !pending && !player.error) schedule();
+    }
+    function resetIntro() {
+      clearTimeout(revealTimer);
+      clearTimeout(bufferTimer);
+      intro.removeAttribute("data-ready");
+      started = performance.now();
+      revealed = false;
+      buffering = true;
+      hasScrolled = false;
+      scrollIntentUntil = 0;
+      lastY = window.scrollY;
+      needsGesture.current = false;
+      // Native players may restrict preloading. Keep the site usable on errors.
+      bufferTimer = window.setTimeout(() => {
+        buffering = false;
+        reveal();
+        schedule();
+      }, 20000);
+    }
+    function restorePage(event: PageTransitionEvent) {
+      if (!event.persisted) return;
+      attempt++;
+      pending = false;
+      player.pause();
+      if (waitingForAudio.current) {
+        waitingForAudio.current = false;
+        player.muted = false;
+        setMuted(false);
+      }
+      resetIntro();
       checkBuffer();
       schedule();
-    }, 12000);
+    }
+    function resume() {
+      if (!document.hidden) {
+        needsGesture.current = false;
+        checkBuffer();
+      }
+      schedule();
+    }
+    resetIntro();
+    player.addEventListener("pause", onInterrupted);
+    window.addEventListener("pageshow", restorePage);
+    document.addEventListener("visibilitychange", resume);
     const detach = attachStream(player, () => {
       attempt++;
       pending = false;
       attached = true;
+      checkBuffer();
       needsGesture.current = false;
       schedule();
     }, checkBuffer);
     schedule();
     window.addEventListener("click", restoreAudio);
     window.addEventListener("keydown", restoreAudio);
-    window.addEventListener("scroll", schedule, { passive: true });
+    const inputs = new AbortController();
+    for (const type of ["wheel", "touchmove", "keydown", "pointerdown"] as const) {
+      window.addEventListener(type, markScrollIntent, { passive: true, signal: inputs.signal });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", schedule);
     motion.addEventListener("change", schedule);
     return () => {
       attempt++;
       clearTimeout(bufferTimer);
+      clearTimeout(revealTimer);
+      intro.removeAttribute("data-ready");
+      inputs.abort();
+      player.removeEventListener("pause", onInterrupted);
+      window.removeEventListener("pageshow", restorePage);
+      document.removeEventListener("visibilitychange", resume);
       cancelAnimationFrame(tick);
       for (const event of readiness) player.removeEventListener(event, checkBuffer);
       detach();
       window.removeEventListener("click", restoreAudio);
       window.removeEventListener("keydown", restoreAudio);
-      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", schedule);
       motion.removeEventListener("change", schedule);
     };
