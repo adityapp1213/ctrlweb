@@ -52,8 +52,8 @@ export function Film() {
 
     function checkBuffer() {
       if (revealed || player.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) return;
-      // The first three segments contain just over six seconds of playable media.
-      if (buffering && (!player.buffered.length || player.buffered.end(0) < 6)) return;
+      // Two opening segments span 12.03s before audio/video timestamp rounding.
+      if (buffering && (!player.buffered.length || player.buffered.end(0) < 11.9)) return;
       revealed = true;
       buffering = false;
       clearTimeout(bufferTimer);

@@ -1,4 +1,5 @@
-const playlist = "/assets/videos/stream/film.m3u8";
+export const streamRoot = "/assets/videos/stream/v2";
+const playlist = streamRoot + "/film.m3u8";
 const original = "/assets/videos/YouKnew.mp4";
 
 export function attachStream(player: HTMLVideoElement, onSource: () => void, onBuffer: () => void) {
@@ -26,8 +27,13 @@ export function attachStream(player: HTMLVideoElement, onSource: () => void, onB
       const { default: Hls } = await import("hls.js/light");
       if (disposed) return;
       if (!Hls.isSupported()) return playOriginal();
-      // Keep fetching through the end of this 40-second film while it plays.
-      client = new Hls({ maxBufferLength: 45, startFragPrefetch: true });
+      // Refill below three segments, leaving one segment to fetch before
+      // the lead drops below two. Cap HLS's byte-based buffer estimate too.
+      client = new Hls({
+        maxBufferLength: 18,
+        maxMaxBufferLength: 18,
+        startFragPrefetch: true,
+      });
       client.on(Hls.Events.FRAG_BUFFERED, onBuffer);
       client.on(Hls.Events.ERROR, (_, data) => {
         if (data.fatal) playOriginal();

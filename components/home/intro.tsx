@@ -1,3 +1,4 @@
+import { streamRoot } from "./stream";
 import { GeistPixelCircle } from "geist/font/pixel";
 import styles from "./intro.module.css";
 
@@ -6,12 +7,12 @@ const firstVisit = `
 (() => {
   // Start the first media requests while the player code is still arriving.
   if (window.MediaSource?.isTypeSupported('video/mp4; codecs="avc1.640028, mp4a.40.2"')) {
-    for (const file of ["film.m3u8", "init.mp4", "film0.m4s", "film1.m4s", "film2.m4s"]) {
+    for (const file of ["film.m3u8", "init.mp4", "film0.m4s", "film1.m4s"]) {
       const link = document.createElement("link");
       link.rel = "preload";
       link.as = "fetch";
       link.crossOrigin = "anonymous";
-      link.href = "/assets/videos/stream/" + file;
+      link.href = "${streamRoot}/" + file;
       document.head.appendChild(link);
     }
   }
