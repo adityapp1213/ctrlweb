@@ -2,8 +2,8 @@ import { team } from "@/lib/team";
 import Image from "next/image";
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/seo";
-import { SiteShell } from "../site-shell";
-import home from "../home.module.css";
+import { SiteShell } from "@/components/site/shell";
+import shell from "@/components/site/shell.module.css";
 
 import styles from "./about.module.css";
 
@@ -38,7 +38,7 @@ export default function AboutPage() {
         </div>
       </section>
       <section aria-labelledby="team">
-        <h2 className={home.sectionTitle} id="team">Our team</h2>
+        <h2 className={shell.sectionTitle} id="team">Our team</h2>
         <div className={styles.team}>
           {team.map(person => (
             <article key={person.name} id={person.id}>

@@ -6,7 +6,6 @@ export type BlogConfig = {
   summary: string;
   heroImageAlt: string;
   heroImageSrc: string;
-  heroMetaClassName?: string;
   seo: ArticleSeo;
   highlights?: Array<{
     title: string;
@@ -140,15 +139,12 @@ export const blogArticles = {
     summary: "A custom 150 GB robotics dataset built for training H-JEPA to predict action and change.",
     heroImageSrc: "/assets/blog-cards/5.2-mono.png",
     heroImageAlt: "Sunlight between tree trunks",
-    heroMetaClassName: "simple-blog-hero-meta-wam",
     seo: {
       path: "/research/wam-0-1-dataset",
       title: "WAM-0.1 robotics dataset for H-JEPA",
       description:
         "Explore 150 GB of simulated robot actions from RoboSuite and RoboCasa for training predictive world models.",
       image: "/assets/blog-cards/5.2-mono.png",
-      imageWidth: 1200,
-      imageHeight: 675,
       datePublished: "2026-10-12",
       dateModified: "2026-10-25",
       keywords: [
@@ -164,10 +160,6 @@ export const blogArticles = {
 } satisfies Record<string, BlogConfig>;
 
 export type BlogSlug = keyof typeof blogArticles;
-
-export function getBlogSlugs() {
-  return Object.keys(blogArticles) as BlogSlug[];
-}
 
 export function getBlogConfig(slug: string) {
   return Object.hasOwn(blogArticles, slug) ? blogArticles[slug as BlogSlug] : undefined;

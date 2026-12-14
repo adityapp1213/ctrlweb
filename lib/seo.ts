@@ -12,8 +12,6 @@ export type ArticleSeo = {
   title: string;
   description: string;
   image: string;
-  imageWidth?: number;
-  imageHeight?: number;
   datePublished: string;
   dateModified?: string;
   keywords: string[];
@@ -23,21 +21,16 @@ export function createPageMetadata({
   path,
   title,
   description,
-  image,
-  keywords,
 }: {
   path: `/${string}`;
   title: string;
   description: string;
-  image?: string | string[];
-  keywords?: string[];
 }): Metadata {
-  const images = image ? [image].flat() : [sharePath(path)];
+  const images = [{ url: sharePath(path), alt: title, ...cardSize }];
 
   return {
     title,
     description,
-    keywords,
     alternates: {
       canonical: path,
     },
@@ -47,13 +40,13 @@ export function createPageMetadata({
       siteName: SITE_NAME,
       title,
       description,
-      images: images.map((url) => ({ url, alt: title, ...(!image && cardSize) })),
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: images.map(url => ({ url, alt: title })),
+      images,
     },
   };
 }

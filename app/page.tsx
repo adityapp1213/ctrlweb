@@ -1,12 +1,13 @@
 import { createPageMetadata, SITE_DESCRIPTION } from "@/lib/seo";
-import { SiteShell } from "./site-shell";
-import { ResearchNotes } from "./research-notes";
-import Image from "next/image";
-import { Film, Waitlist } from "./home-controls";
-import { PredictiveWorldModels } from "@/components/predictive-world-models";
-import { WorldActionModel } from "@/components/world-action-model";
-import { ResearchTimeline } from "@/components/research-timeline";
-import styles from "./home.module.css";
+import { SiteShell } from "@/components/site/shell";
+import { Notes } from "@/components/home/notes";
+import { Mission } from "@/components/home/mission";
+import { Film } from "@/components/home/film";
+import { Waitlist } from "@/components/site/waitlist";
+import { WhyModels } from "@/components/home/why";
+import { WorldActionModel } from "@/components/home/wam";
+import { Timeline } from "@/components/home/timeline";
+import styles from "@/components/site/shell.module.css";
 
 export const metadata = createPageMetadata({
   path: "/",
@@ -24,30 +25,11 @@ export default function Home() {
         That can understand, reason, and learn from the world.
       </p>
       <Film />
-      <PredictiveWorldModels />
+      <WhyModels />
       <WorldActionModel />
-      <ResearchNotes />
-      <section id="our-goals" aria-labelledby="mission-title">
-        <h2 id="mission-title" className={styles.sectionTitle}>Our Mission</h2>
-        <div className={styles.goal}>
-          <p className={styles.goalCopy}>
-            We want robots to predict what an action will do, notice when a plan is
-            going wrong, and recover without starting over. Our long-term goals
-            are to scale up defense technology and build robots for the home.
-            <br /><br />
-            At home, that could mean clearing the table, even when nothing is
-            where it was yesterday.
-          </p>
-          <Image
-            src="/assets/goal-horse.png"
-            alt="A horse in motion, its silhouette blurred against a light background"
-            width={815}
-            height={1018}
-            sizes="(max-width: 960px) min(88vw, 720px), 41vw"
-          />
-        </div>
-      </section>
-      <ResearchTimeline />
+      <Notes />
+      <Mission />
+      <Timeline />
     </SiteShell>
   );
 }

@@ -2,8 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import terrain from "./art/terrain.png";
 import { createPageMetadata } from "@/lib/seo";
-import { SiteShell } from "../site-shell";
-import notes from "../research-notes.module.css";
+import { SiteShell } from "@/components/site/shell";
+import notes from "@/components/home/notes.module.css";
 import styles from "./deicida.module.css";
 import { Pronunciation } from "./pronunciation";
 

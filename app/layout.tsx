@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
-import { instrumentSerif, monaSans } from "./fonts";
+import { monaSans } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${monaSans.variable} ${instrumentSerif.variable} ${monaSans.className} h-full bg-white antialiased`}
+      className={`${monaSans.variable} ${monaSans.className} h-full bg-white antialiased`}
     >
       <body className="min-h-full bg-white text-black">
         {children}

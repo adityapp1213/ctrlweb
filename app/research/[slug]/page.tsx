@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
-import { getBlogArticle } from "@/lib/blog-article";
+import { getBlogArticle } from "@/lib/article";
 import { getBlogConfig, researchOrder } from "@/lib/research";
 import { createArticleJsonLd, createArticleMetadata, serializeJsonLd } from "@/lib/seo";
-import { SiteShell } from "../../site-shell";
-import { ResearchArticle } from "./research-article";
+import { SiteShell } from "@/components/site/shell";
+import { ResearchArticle } from "@/components/research/article";
 
 type Props = { params: Promise<{ slug: string }> };
 

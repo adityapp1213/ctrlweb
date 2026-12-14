@@ -1,8 +1,8 @@
 import { createPageMetadata } from "@/lib/seo";
 import { blogArticles, researchOrder } from "@/lib/research";
-import { SiteShell } from "../site-shell";
-import { ArticleIndex } from "./article-index";
-import styles from "./research.module.css";
+import { SiteShell } from "@/components/site/shell";
+import { ArticleIndex } from "@/components/research/list";
+import styles from "@/components/research/list.module.css";
 
 export const metadata = createPageMetadata({
   path: "/research",

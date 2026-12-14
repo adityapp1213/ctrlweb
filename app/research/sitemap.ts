@@ -1,4 +1,4 @@
-import { getBlogArticle } from "@/lib/blog-article";
+import { getBlogArticle } from "@/lib/article";
 import type { MetadataRoute } from "next";
 import { blogArticles, researchOrder } from "@/lib/research";
 import { absoluteUrl } from "@/lib/seo";

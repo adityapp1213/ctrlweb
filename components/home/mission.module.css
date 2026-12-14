@@ -1,0 +1,36 @@
+.goal {
+  display: grid;
+  grid-template-columns: 1fr 50%;
+  align-items: center;
+  gap: 6vw;
+  margin-inline: var(--gutter);
+  text-align: left;
+  font-weight: 400;
+}
+
+.goalCopy {
+  font-size: clamp(24px, 2.1vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -.045em;
+  text-wrap: pretty;
+}
+
+.goal img {
+  width: 100%;
+  height: auto;
+  border-radius: clamp(18px, 1.55vw, 30px);
+}
+
+@media (max-width: 960px) {
+  .goal {
+    grid-template-columns: 1fr;
+    width: min(88%, 720px);
+    margin-inline: auto;
+    gap: 32px;
+  }
+  .goalCopy { font-size: clamp(23px, 4vw, 32px); }
+}
+
+@media (max-width: 760px) {
+  .goal img { grid-row: 1; }
+}

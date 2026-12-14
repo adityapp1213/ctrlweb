@@ -1,0 +1,96 @@
+.capabilities {
+  --panel-padding: clamp(24px, 2.8vw, 50px);
+  display: grid;
+  grid-template-columns: 7fr 10fr;
+  gap: 12px;
+  margin-inline: auto;
+  width: min(94%, 1684px);
+  font-weight: 400;
+}
+
+.modelImage,
+.modelIntro,
+.cards article {
+  background: #efeee9;
+  border-radius: 20px;
+}
+
+.modelImage {
+  position: sticky;
+  top: calc(var(--bar-height) + 12px);
+  align-self: start;
+  aspect-ratio: 1;
+  width: 100%;
+  max-height: calc(100svh - var(--bar-height) - 24px);
+  overflow: hidden;
+  background: #302f28;
+}
+
+.modelImage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.capabilities > h2 {
+  grid-column: 1 / -1;
+}
+
+.modelIntro {
+  font-size: clamp(21px, 1.75vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.cards {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+}
+
+.modelIntro,
+.cards article {
+  padding: var(--panel-padding);
+}
+
+.cards article {
+  display: grid;
+  gap: clamp(16px, 1.25vw, 24px);
+  padding-block: clamp(24px, 2vw, 36px) clamp(32px, 3vw, 54px);
+}
+
+.artwork {
+  position: relative;
+  height: clamp(200px, 18vw, 324px);
+  mix-blend-mode: multiply;
+}
+
+.artwork img {
+  object-fit: contain;
+}
+
+.cards h3 {
+  font-size: clamp(25px, 1.9vw, 34px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+
+.cards p {
+  margin: clamp(6px, .5vw, 10px) auto 0;
+  font-size: clamp(16px, 1.12vw, 20px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+  color: #686760;
+  text-wrap: balance;
+}
+
+@media (max-width: 700px) {
+  .capabilities { grid-template-columns: 1fr; width: 88%; --panel-padding: 5vw; }
+  .modelImage { position: relative; top: auto; aspect-ratio: 4 / 3; max-height: none; }
+  .artwork { height: clamp(150px, 46vw, 240px); }
+}
