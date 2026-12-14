@@ -49,6 +49,10 @@
   }
 }
 
+@media (max-width: 760px) {
+  .faq h2 { position: static; }
+}
+
 .faq details {
   border-bottom: 1px solid rgb(48 47 40 / 14%);
 }

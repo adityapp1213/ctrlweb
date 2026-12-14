@@ -1,36 +1,17 @@
+import { team } from "@/lib/team";
 import Image from "next/image";
 import Link from "next/link";
-import { createPageMetadata, SITE_URL } from "@/lib/seo";
+import { createPageMetadata } from "@/lib/seo";
 import { SiteShell } from "../site-shell";
 import home from "../home.module.css";
 
 import styles from "./about.module.css";
 
-export const metadata = {
-  metadataBase: new URL(SITE_URL),
-  ...createPageMetadata({
-    path: "/about",
-    title: "About Us | Atom Ctrl",
-    description: "Meet Aditya Prasad Panigrahi and Anjali Panigrahi and learn how Atom Ctrl grew from a machine learning blog into a lab researching World Action Models for robots.",
-  }),
-};
-
-const team = [
-  {
-    name: "Aditya Prasad Panigrahi",
-    role: "Founder",
-    portrait: "/assets/aditya-mono.webp",
-    profile: "https://www.linkedin.com/in/aditya-prasad-panigrahi/",
-    bio: "Aditya Prasad Panigrahi started the blog and leads the research. He’s currently building WAM-0.1 and the dataset used to train it.",
-  },
-  {
-    name: "Anjali Panigrahi",
-    role: "Adviser",
-    portrait: "/assets/anjali-mono.webp",
-    profile: "https://www.linkedin.com/in/anjali-panigrahi",
-    bio: "Anjali has advised her brother Aditya Prasad Panigrahi since the beginning. She encouraged him to pursue his own research, especially when he doubted he could.",
-  },
-];
+export const metadata = createPageMetadata({
+  path: "/about",
+  title: "About Us | Atom Ctrl",
+  description: "Meet founder Aditya Prasad Panigrahi and adviser Anjali Panigrahi. See how a machine learning blog grew into Atom Ctrl.",
+});
 
 export default function AboutPage() {
   return (
@@ -60,9 +41,9 @@ export default function AboutPage() {
         <h2 className={home.sectionTitle} id="team">Our team</h2>
         <div className={styles.team}>
           {team.map(person => (
-            <article key={person.name}>
-              <Image src={person.portrait} width={500} height={500} alt="" unoptimized />
-              <h3><a href={person.profile}>{person.name} <span aria-hidden="true">↗</span></a></h3>
+            <article key={person.name} id={person.id}>
+              <Image src={person.portrait} width={500} height={500} alt={`${person.name}, ${person.role.toLowerCase()} at Atom Ctrl`} unoptimized />
+              <h3><a href={person.profile} aria-label={`${person.name} on LinkedIn`}>{person.name} <span aria-hidden="true">↗</span></a></h3>
               <p>{person.role}</p>
               <p>{person.bio}</p>
             </article>

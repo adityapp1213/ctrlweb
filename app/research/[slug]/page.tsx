@@ -17,10 +17,11 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const config = getBlogConfig((await params).slug) ?? notFound();
+  const { slug } = await params;
+  const config = getBlogConfig(slug) ?? notFound();
   const article = await getBlogArticle(config.sourceFile);
   return (
-    <SiteShell page="research">
+    <SiteShell page="research" slug={slug}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: serializeJsonLd(createArticleJsonLd(config.seo)),
       }} />

@@ -12,6 +12,7 @@ type Article = {
   title: string;
   summary: string;
   image: string;
+  alt: string;
   href: string;
 };
 
@@ -30,12 +31,12 @@ export function ArticleIndex({ articles }: { articles: Article[] }) {
         ))}
       </nav>
       <div ref={panels} className={styles.articles}>
-        {articles.map(({ id, title, summary, image, href }, index) => (
+        {articles.map(({ id, title, summary, image, alt, href }, index) => (
           <article id={id} key={id}>
             <Link href={href} aria-label={title}
               onMouseEnter={() => setHoveredImage(id)}
               onMouseLeave={() => setHoveredImage(null)}>
-              <Image src={image} alt="" width={1200} height={675}
+              <Image src={image} alt={alt} width={1200} height={675}
                 sizes="(max-width: 960px) 88vw, 38vw" />
             </Link>
             <h2><span>{index + 1}</span><Link className={styles.title} href={href}>{title}</Link></h2>

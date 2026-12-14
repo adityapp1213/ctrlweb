@@ -1,13 +1,15 @@
+import { SiteSchema } from "./site-schema";
 import Link from "next/link";
 import { GeistPixelCircle } from "geist/font/pixel";
 import { HomeFaq } from "@/components/home-faq";
 import { SimpleSiteCta } from "@/components/simple-site-cta";
 import { SimpleSiteFooter } from "@/components/simple-site-footer";
 import styles from "./home.module.css";
-import { WaitlistButton } from "./home-controls";
+import { Navigation, WaitlistButton } from "./home-controls";
 
-export function SiteShell({ children, page = "home" }: {
+export function SiteShell({ children, page = "home", slug }: {
   children: React.ReactNode;
+  slug?: string;
   page?: "home" | "research" | "about" | "deicida";
 }) {
   const interior = page !== "home";
@@ -18,12 +20,13 @@ export function SiteShell({ children, page = "home" }: {
           <Link href="/" className={GeistPixelCircle.className} aria-label="atom home">
             atom
           </Link>
-          <nav aria-label="Main navigation">
+          <Navigation>
             <Link href="/research" aria-current={page === "research" ? "page" : undefined}>Research</Link>
             <Link href="/about" aria-current={page === "about" ? "page" : undefined}>About Us</Link>
             <Link href="/deicida" aria-current={page === "deicida" ? "page" : undefined}>Deicida</Link>
-          </nav>
+          </Navigation>
         </header>
+        <SiteSchema page={page} slug={slug} />
         {children}
         <HomeFaq page={page} />
         <SimpleSiteCta />

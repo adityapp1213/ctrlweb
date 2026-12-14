@@ -1,3 +1,4 @@
+import { createPageMetadata, SITE_DESCRIPTION } from "@/lib/seo";
 import { SiteShell } from "./site-shell";
 import { ResearchNotes } from "./research-notes";
 import Image from "next/image";
@@ -7,11 +8,11 @@ import { WorldActionModel } from "@/components/world-action-model";
 import { ResearchTimeline } from "@/components/research-timeline";
 import styles from "./home.module.css";
 
-export const metadata = {
-  title: "atom ctrl | a physical AI research lab",
-  description: "We build thinking machines that can understand, reason, and learn from the world.",
-  icons: { icon: "/assets/atom-mark-favicon.png" },
-};
+export const metadata = createPageMetadata({
+  path: "/",
+  title: "Atom Ctrl | Predictive world models for robotics",
+  description: SITE_DESCRIPTION,
+});
 
 export default function Home() {
   return (

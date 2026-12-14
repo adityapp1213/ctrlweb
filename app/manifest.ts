@@ -8,17 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#f7f7f5",
-    icons: [
-      {
-        src: "/assets/atom-mark-favicon.png",
-        type: "image/png",
-      },
-      {
-        src: "/assets/atom-mark-favicon.png",
-        type: "image/png",
-      },
-    ],
+    background_color: "#f7f5ef",
+    theme_color: "#f7f5ef",
+    icons: [{ src: "/assets/atom-mark-favicon.png", type: "image/png", sizes: "256x215" }],
   };
 }

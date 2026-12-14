@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://atomctrl.com";
 export const CONTACT_URL = "https://form.typeform.com/to/lmRUeiyH";
-export const SITE_NAME = "atom ctrl";
+export const SITE_NAME = "Atom Ctrl";
 export const SITE_DESCRIPTION =
-  "atom ctrl builds world thinking machines that learn how the world changes, predict outcomes, and help robots act across longer tasks.";
+  "Atom Ctrl studies how robots can predict the effects of their actions and plan everyday tasks at home.";
 export const FOUNDER_NAME = "Aditya Prasad Panigrahi";
 
 export type ArticleSeo = {
@@ -23,7 +23,7 @@ export function createPageMetadata({
   path,
   title,
   description,
-  image = "/assets/atom-ctrl-og.png",
+  image,
   keywords,
 }: {
   path: `/${string}`;
@@ -32,7 +32,7 @@ export function createPageMetadata({
   image?: string | string[];
   keywords?: string[];
 }): Metadata {
-  const images = Array.isArray(image) ? image : [image];
+  const images = image ? [image].flat() : [sharePath(path)];
 
   return {
     title,
@@ -47,15 +47,21 @@ export function createPageMetadata({
       siteName: SITE_NAME,
       title,
       description,
-      images: images.map((url) => ({ url, alt: title })),
+      images: images.map((url) => ({ url, alt: title, ...(!image && cardSize) })),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images,
+      images: images.map(url => ({ url, alt: title })),
     },
   };
+}
+
+const cardSize = { width: 1200, height: 630 };
+
+export function sharePath(path: string) {
+  return "/share/" + (path.split("/").pop() || "home");
 }
 
 export function absoluteUrl(path: string) {
@@ -67,17 +73,12 @@ export function serializeJsonLd(value: unknown) {
 }
 
 export function createArticleMetadata(article: ArticleSeo): Metadata {
-  const shareImageUrl = absoluteUrl(article.image);
-
-  const image = {
-    url: shareImageUrl,
-    ...(article.imageWidth ? { width: article.imageWidth } : {}),
-    ...(article.imageHeight ? { height: article.imageHeight } : {}),
-    alt: article.title,
-  };
+  const title = article.title + " | Atom Ctrl";
+  const image = { url: absoluteUrl(sharePath(article.path)), ...cardSize, alt: article.title };
 
   return {
-    title: article.title,
+    authors: [{ name: FOUNDER_NAME, url: absoluteUrl("/about#aditya") }],
+    title,
     description: article.description,
     keywords: article.keywords,
     alternates: {
@@ -91,7 +92,7 @@ export function createArticleMetadata(article: ArticleSeo): Metadata {
       description: article.description,
       publishedTime: article.datePublished,
       modifiedTime: article.dateModified ?? article.datePublished,
-      authors: [FOUNDER_NAME],
+      authors: [absoluteUrl("/about#aditya")],
       locale: "en_US",
       images: [image],
     },
@@ -99,8 +100,7 @@ export function createArticleMetadata(article: ArticleSeo): Metadata {
       card: "summary_large_image",
       title: article.title,
       description: article.description,
-      creator: "@adityapp1213",
-      images: [shareImageUrl],
+      images: [image],
     },
   };
 }
@@ -119,11 +119,12 @@ export function createArticleJsonLd(article: ArticleSeo) {
     dateModified: article.dateModified ?? article.datePublished,
     author: {
       "@type": "Person",
+      "@id": absoluteUrl("/about#aditya"),
       name: FOUNDER_NAME,
-      url: `${SITE_URL}/deprecated/team#aditya`,
+      url: absoluteUrl("/about#aditya"),
     },
     publisher: {
-      "@id": `${SITE_URL}/deprecated#organization`,
+      "@id": absoluteUrl("/#organization"),
     },
     about: article.keywords,
     inLanguage: "en",

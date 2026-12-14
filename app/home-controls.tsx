@@ -1,9 +1,54 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, Volume2, VolumeOff } from "lucide-react";
+import { Menu, Pause, Play, Volume2, VolumeOff, X } from "lucide-react";
 import { joinWaitlist } from "./waitlist";
 import styles from "./home.module.css";
+
+export function Navigation({ children }: { children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const nav = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 761px)");
+    const close = () => setOpen(false);
+    function dismiss(event: Event) {
+      const target = event.target;
+      if (target instanceof Node && !nav.current?.contains(target) && !toggle.current?.contains(target)) close();
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        close();
+        toggle.current?.focus();
+      }
+    }
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  return (
+    <>
+      <button type="button" ref={toggle} className={styles.menuToggle}
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        aria-controls="main-navigation" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+      </button>
+      <nav id="main-navigation" ref={nav} aria-label="Main navigation" onClick={() => setOpen(false)}>
+        {children}
+      </nav>
+    </>
+  );
+}
 
 export function WaitlistButton() {
   return (
@@ -48,6 +93,7 @@ export function Film() {
     const container = frame.current!;
     const player = video.current!;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = window.matchMedia("(max-width: 760px)");
     const initialY = window.scrollY;
     let hasScrolled = false;
     let autoPlaying = false;
@@ -67,9 +113,10 @@ export function Film() {
       // Swap the navigation and film controls as the film crosses the sticky bar.
       const bar = parseFloat(getComputedStyle(container).getPropertyValue("--bar-height"));
       container.toggleAttribute("data-past-bar", bottom <= bar);
-      // On phones the shorter film reaches the bottom before its top reaches the viewport.
-      const end = Math.max(0, innerHeight - height);
-      const inset = motion.matches ? 0 : Math.min(1, Math.max(0, (top - end) / (innerHeight * 0.94 - end)));
+      // The phone frame grows with its width, so use fixed viewport thresholds.
+      const end = mobile.matches ? innerHeight * .36 : Math.max(0, innerHeight - height);
+      const start = innerHeight * (mobile.matches ? .8 : .94);
+      const inset = motion.matches ? 0 : Math.min(1, Math.max(0, (top - end) / (start - end)));
       container.style.setProperty("--inset", String(inset));
     }
     function schedule() {

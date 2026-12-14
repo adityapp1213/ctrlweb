@@ -1,20 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import terrain from "./art/terrain.png";
-import { createPageMetadata, SITE_URL } from "@/lib/seo";
+import { createPageMetadata } from "@/lib/seo";
 import { SiteShell } from "../site-shell";
 import notes from "../research-notes.module.css";
 import styles from "./deicida.module.css";
 import { Pronunciation } from "./pronunciation";
 
-export const metadata = {
-  metadataBase: new URL(SITE_URL),
-  ...createPageMetadata({
-    path: "/deicida",
-    title: "Initiative Deicida | Atom Ctrl",
-    description: "Could a machine surpass the limits of human intelligence in the physical world? Initiative Deicida explores that question through robotics and predictive world models.",
-  }),
-};
+export const metadata = createPageMetadata({
+  path: "/deicida",
+  title: "Initiative Deicida | Atom Ctrl",
+  description: "Initiative Deicida explores how robots could map a home, predict motion and rehearse tasks using a world model.",
+});
 
 type ResearchNote = {
   title: string;
@@ -117,7 +114,7 @@ export default function DeicidaPage() {
             </div>
             <ol className={notes.notes} type="a">
               {[...mapping, ...learning].map(item => (
-                <li key={item.title}>
+                <li key={item.title} id={item.title.toLowerCase().replaceAll(" ", "-")}>
                   <h3>{item.title}</h3>
                   <div className={notes.entry}>
                     <p className={notes.summary}>{item.question}</p>
