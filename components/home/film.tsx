@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
 import { Pause, Play, Volume2, VolumeOff } from "lucide-react";
+import { attachStream } from "./stream";
 import styles from "@/components/site/shell.module.css";
 
 const poster = "/assets/videos/poster.webp";
@@ -22,7 +23,10 @@ export function Film() {
     const player = video.current!;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = window.matchMedia("(max-width: 760px)");
-    let hasScrolled = window.scrollY > 0;
+    let attached = false;
+    let revealed = false;
+    let buffering = false;
+    let bufferTimer = 0;
     let attempt = 0;
     let pending = false;
     let tick = 0;
@@ -47,6 +51,17 @@ export function Film() {
       }
     }
 
+    function checkBuffer() {
+      if (revealed || player.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) return;
+      // Slow starts get a second segment of runway before playback.
+      if (!player.buffered.length || player.buffered.end(0) < (buffering ? 3 : 1)) return;
+      revealed = true;
+      buffering = false;
+      clearTimeout(bufferTimer);
+      schedule();
+      window.dispatchEvent(new Event("film-ready"));
+    }
+
     function update() {
       tick = 0;
       const { top, height, bottom } = container.getBoundingClientRect();
@@ -54,7 +69,7 @@ export function Film() {
         attempt++;
         pending = false;
         player.pause();
-      } else if (hasScrolled && player.paused && !pending && !motion.matches && !userPaused.current && !needsGesture.current) {
+      } else if (attached && !buffering && player.paused && !pending && !motion.matches && !userPaused.current && !needsGesture.current) {
         void startPlayback();
       }
       // Swap the navigation and film controls as the film crosses the sticky bar.
@@ -69,10 +84,6 @@ export function Film() {
     function schedule() {
       if (!tick) tick = requestAnimationFrame(update);
     }
-    function onScroll() {
-      hasScrolled = true;
-      schedule();
-    }
     function restoreAudio(event: MouseEvent | KeyboardEvent) {
       if (!waitingForAudio.current || !event.isTrusted || event.defaultPrevented) return;
       if (event.target instanceof Element && event.target.closest("video, button, input, a, summary")) return;
@@ -81,18 +92,39 @@ export function Film() {
       player.muted = false;
       setMuted(false);
     }
-    update();
+    const readiness = ["canplay", "playing", "progress", "loadeddata", "timeupdate"];
+    for (const event of readiness) player.addEventListener(event, checkBuffer);
+    const detach = attachStream(player, (slowStart) => {
+      attempt++;
+      pending = false;
+      attached = true;
+      buffering = slowStart && !revealed && player.paused;
+      clearTimeout(bufferTimer);
+      if (buffering) {
+        bufferTimer = window.setTimeout(() => {
+          buffering = false;
+          checkBuffer();
+          schedule();
+        }, 2500);
+      }
+      needsGesture.current = false;
+      schedule();
+    });
+    schedule();
     window.addEventListener("click", restoreAudio);
     window.addEventListener("keydown", restoreAudio);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     motion.addEventListener("change", schedule);
     return () => {
       attempt++;
+      clearTimeout(bufferTimer);
       cancelAnimationFrame(tick);
+      for (const event of readiness) player.removeEventListener(event, checkBuffer);
+      detach();
       window.removeEventListener("click", restoreAudio);
       window.removeEventListener("keydown", restoreAudio);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       motion.removeEventListener("change", schedule);
     };
@@ -116,9 +148,9 @@ export function Film() {
 
   return (
     <div className={styles.frame} ref={frame}>
-      <video ref={video} src="/assets/videos/YouKnew.mp4" aria-label="Atom Ctrl film"
+      <video ref={video} aria-label="Atom Ctrl film"
         poster={poster} muted={muted} loop playsInline preload="auto"
-        onClick={() => needsGesture.current ? togglePlay() : toggleMute()}
+        onClick={() => video.current?.paused ? togglePlay() : toggleMute()}
         onPlaying={() => {
           needsGesture.current = false;
           setPlaying(true);

@@ -3,6 +3,18 @@ import path from "node:path";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  async headers() {
+    return [
+      {
+        source: "/assets/videos/stream/:name.m4s",
+        headers: [{ key: "Content-Type", value: "video/iso.segment" }],
+      },
+      {
+        source: "/assets/videos/stream/film.m3u8",
+        headers: [{ key: "Content-Type", value: "application/vnd.apple.mpegurl" }],
+      },
+    ];
+  },
   turbopack: {
     root: path.join(__dirname),
   },
