@@ -1,0 +1,63 @@
+.name {
+  display: block;
+  color: #686868;
+}
+
+.content {
+  margin-inline: var(--gutter);
+  font-weight: 400;
+}
+
+/* Keep the four frames together, wrapping after frame two on phones. */
+.sequence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.sequence img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  object-fit: cover;
+  object-position: left;
+  filter: contrast(.94);
+}
+
+.sequence img:last-child { object-position: right; }
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3vw;
+  margin-top: clamp(32px, 4vw, 72px);
+  text-align: left;
+  font-size: clamp(17px, 1.16vw, 22px);
+  line-height: 1.45;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+
+.intro h3 {
+  font-size: clamp(28px, 2.4vw, 42px);
+  line-height: 1.07;
+  font-weight: 400;
+  letter-spacing: -.05em;
+}
+
+.intro p + p { margin-top: 1em; }
+
+.intro a {
+  display: inline-block;
+  margin-top: 1.4em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+
+@media (max-width: 700px) {
+  .content { margin-inline: 6%; }
+  .sequence, .intro { grid-template-columns: minmax(0, 1fr); }
+  .intro { gap: 20px; }
+}

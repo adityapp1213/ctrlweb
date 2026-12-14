@@ -20,16 +20,19 @@ export function PixelHoverMark({
   const highlightRef = useRef<HTMLSpanElement>(null);
 
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    const bounds = markRef.current?.getBoundingClientRect();
+    const mark = markRef.current;
     const highlight = highlightRef.current;
-    if (!bounds || !highlight) return;
+    if (!mark || !highlight || event.pointerType === "touch") return;
 
-    highlight.style.setProperty("--pixel-x", `${event.clientX - bounds.left}px`);
-    highlight.style.setProperty("--pixel-y", `${event.clientY - bounds.top}px`);
+    const bounds = mark.getBoundingClientRect();
+    mark.style.setProperty("--pixel-x", `${event.clientX - bounds.left}px`);
+    mark.style.setProperty("--pixel-y", `${event.clientY - bounds.top}px`);
+    mark.dataset.tracking = "true";
     highlight.style.opacity = "1";
   };
 
   const handlePointerLeave = () => {
+    if (markRef.current) delete markRef.current.dataset.tracking;
     if (highlightRef.current) highlightRef.current.style.opacity = "0";
   };
 
@@ -41,6 +44,7 @@ export function PixelHoverMark({
       aria-label={ariaLabel}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
+      onPointerCancel={handlePointerLeave}
       className={`${GeistPixelCircle.className} ${className}`}
     >
       <span>{text}</span>

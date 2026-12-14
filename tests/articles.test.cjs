@@ -25,6 +25,27 @@ function elements(html) {
   return result;
 }
 
+test("research pages retain the original article text and media", async () => {
+  const { ResearchArticle } = loadTypeScript("app/research/[slug]/research-article.tsx");
+  function words(html) {
+    return elements(html).flatMap(node => node.childNodes
+      .filter(child => child.type === "text")
+      .flatMap(child => child.data.match(/\S+/g) ?? [])).sort();
+  }
+  for (const slug of researchOrder) {
+    const config = blogArticles[slug];
+    assert.equal(config.seo.path, `/research/${slug}`);
+    const article = await getBlogArticle(config.sourceFile);
+    const html = renderToStaticMarkup(React.createElement(ResearchArticle, { config, article }));
+    const body = html.slice(html.indexOf("</header>") + 9).split('<section class="mapped-references"')[0];
+    assert.deepEqual(words(body), words(article.bodyHtml), slug);
+    const attrs = markup => elements(markup).flatMap(node =>
+      [node.attribs.id, node.attribs.href, node.attribs.src].filter(Boolean)).sort();
+    assert.deepEqual(attrs(body), attrs(article.bodyHtml), slug);
+    for (const ref of article.references) assert.ok(html.includes(`id="${ref.id}"`));
+  }
+});
+
 test("server-rendered articles preserve links, bookmarks, figures, emphasis, and references", async () => {
   let referenceCount = 0;
   for (const slug of researchOrder) {

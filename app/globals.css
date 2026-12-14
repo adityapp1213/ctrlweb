@@ -94,6 +94,7 @@
 }
 
 .simple-site-stack-footer-reveal {
+  background: #f7f7f5;
   padding-bottom: var(--simple-site-footer-space, clamp(18rem, 30vw, 28rem));
 }
 
@@ -890,7 +891,6 @@
 
 .simple-team-card-image img {
   object-fit: cover;
-  filter: grayscale(1);
   transform: scale(1.08);
   transition: transform 450ms ease;
 }

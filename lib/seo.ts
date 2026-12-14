@@ -5,7 +5,7 @@ export const CONTACT_URL = "https://form.typeform.com/to/lmRUeiyH";
 export const SITE_NAME = "atom ctrl";
 export const SITE_DESCRIPTION =
   "atom ctrl builds world thinking machines that learn how the world changes, predict outcomes, and help robots act across longer tasks.";
-export const FOUNDER_NAME = "aditya prasad panigrahi";
+export const FOUNDER_NAME = "Aditya Prasad Panigrahi";
 
 export type ArticleSeo = {
   path: `/${string}`;

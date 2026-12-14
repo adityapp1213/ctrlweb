@@ -21,6 +21,7 @@
 /build
 
 # misc
+/.waitlist/
 .DS_Store
 *.pem
 

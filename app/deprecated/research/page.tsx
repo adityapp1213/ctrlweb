@@ -10,11 +10,11 @@ export const metadata = createPageMetadata({
   description:
     "Research notes from atom ctrl on world models, interaction systems, and the path toward capable machines.",
   image: [
-    "/assets/blog-cards/1.png",
-    "/assets/blog-cards/2.2.png",
-    "/assets/blog-cards/3.png",
-    "/assets/blog-cards/4.png",
-    "/assets/blog-cards/5.2.png",
+    "/assets/blog-cards/1-mono.png",
+    "/assets/blog-cards/2.2-mono.png",
+    "/assets/blog-cards/3-mono.png",
+    "/assets/blog-cards/4-mono.png",
+    "/assets/blog-cards/5.2-mono.png",
   ],
 });
 

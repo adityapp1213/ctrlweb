@@ -1,0 +1,74 @@
+.timeline {
+  margin: 0 var(--gutter);
+  padding: 0;
+  display: grid;
+  gap: clamp(60px, 7vw, 120px);
+  list-style: none;
+  text-align: left;
+  font-size: clamp(17px, 1.16vw, 22px);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.45;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 2.5fr;
+  align-items: baseline;
+  gap: 3vw;
+}
+
+.phase {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  color: #686760;
+  font-size: .92em;
+  white-space: nowrap;
+}
+
+.progress {
+  display: flex;
+  gap: 3px;
+}
+
+.progress span {
+  width: .42em;
+  aspect-ratio: 1;
+  border-radius: 25%;
+  background: #d9d7ce;
+}
+
+.progress [data-filled="true"] { background: #302f28; }
+
+.timeline h3 {
+  font-size: clamp(25px, 2vw, 36px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.timeline p {
+  max-width: 50ch;
+  text-wrap: pretty;
+}
+
+.timeline a {
+  display: inline-block;
+  margin-top: 1em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+
+@media (max-width: 960px) {
+  .timeline {
+    width: min(88%, 640px);
+    margin-inline: auto;
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

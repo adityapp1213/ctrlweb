@@ -1,0 +1,28 @@
+[
+  {
+    "id": "understanding-the-world",
+    "title": "Understanding the World",
+    "summary": "Picturing what comes next",
+    "body": "When the arm lifts, the cup might rise with the gripper or stay on the table. The model learns how objects move, so the robot can compare actions before it makes one."
+  },
+  {
+    "id": "reading-the-scene",
+    "title": "Reading the Scene",
+    "summary": "Learning from the difference",
+    "body": "An encoder turns each camera image into a compact description of the scene. The model predicts the next description, then learns from the gap between its prediction and what the camera actually saw."
+  },
+  {
+    "id": "h-jepa",
+    "title": "Planning at Two Scales",
+    "summary": "Goals above, moves below",
+    "body": "H-JEPA, our hierarchical take on Yann LeCun's JEPA, plans in two layers. The top layer sets a goal several steps ahead, like grasping the cup. The bottom layer finds the moves to get there: align the gripper, then close it."
+  },
+  {
+    "id": "action-conditioning",
+    "title": "Knowing the Robot’s State",
+    "summary": "The grip changes everything",
+    "body": "The model sees the camera image, the arm's position, the gripper's state, and the action it's weighing. A lift means something different once the cup is already held.",
+    "url": "/research/wam-0-1-dataset",
+    "link": "Explore the WAM-0.1 dataset"
+  }
+]

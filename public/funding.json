@@ -4,7 +4,7 @@
   "entity": {
     "type": "individual",
     "role": "maintainer",
-    "name": "Aditya Panigrahi",
+    "name": "Aditya Prasad Panigrahi",
     "email": "aditya@atomctrl.com",
     "phone": "",
     "description": "I'm 18 and the founder of Atom Ctrl, an AI research lab developing action-conditioned world models for robotic manipulation. I created and maintain WAM-0.1, an open robotics dataset and research toolkit.",

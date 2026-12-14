@@ -1,0 +1,107 @@
+.story, .team {
+  width: min(88%, 1480px);
+  margin-inline: auto;
+  font-size: clamp(17px, 1.12vw, 20px);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 6vw;
+  padding-top: clamp(88px, 17svh, 200px);
+  text-align: left;
+  font-size: clamp(18px, 1.3vw, 23px);
+}
+
+.opening {
+  position: sticky;
+  top: calc(var(--bar-height) + 32px);
+}
+
+.story .opening h1 {
+  margin: 0;
+  font-size: clamp(36px, 3.6vw, 64px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.opening h1 { padding-left: 7%; }
+.opening img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.3;
+  object-fit: cover;
+  object-position: center 72%;
+  margin-top: 1.4em;
+}
+
+.letter { max-width: 54ch; }
+.letter p + p { margin-top: 1.1em; }
+
+.team img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  background: #efeee9;
+}
+.team h3, .thanks h2 {
+  margin: .85em 0 .15em;
+  font-size: clamp(23px, 1.65vw, 30px);
+  letter-spacing: -.045em;
+  line-height: 1.18;
+  font-weight: 500;
+}
+
+.team p + p { margin-top: .75em; color: #56554e; }
+.letter a, .team a:is(:hover, :focus-visible) {
+  text-decoration: underline 1px;
+  text-underline-offset: .22em;
+}
+
+.team {
+  width: min(82%, 1040px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4vw;
+  align-items: start;
+  text-align: left;
+}
+.team h3 span { font-size: .7em; }
+.team h3 + p { font-size: clamp(16px, 1.05vw, 19px); color: #686760; }
+
+.thanks {
+  width: min(88%, 52ch);
+  margin-inline: auto;
+  padding-top: var(--section-gap);
+  font-size: clamp(17px, 1.12vw, 20px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.thanks h2 { margin-top: 0; }
+.thanks p { margin-top: .75em; color: #56554e; }
+.thanks + section { padding-top: calc(var(--section-gap) / 2); }
+
+@media (max-width: 960px) {
+  .team { width: min(88%, 660px); }
+}
+
+@media (max-width: 800px) {
+  .story { max-width: 520px; }
+  .opening { position: static; text-align: center; }
+  .opening h1 { padding: 0; }
+  .story { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 640px) {
+  .team { grid-template-columns: 1fr; gap: 56px; max-width: 440px; }
+}

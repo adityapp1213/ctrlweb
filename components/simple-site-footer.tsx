@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { CONTACT_URL } from "@/lib/seo";
 import { PixelHoverMark } from "@/components/pixel-hover-mark";
+import { GeistPixelCircle } from "geist/font/pixel";
 
 const footerLinks = [
   { label: "Ctrl", href: "/deprecated" },
@@ -11,7 +12,10 @@ const footerLinks = [
   { label: "Team", href: "/deprecated/team" },
 ];
 
-export function SimpleSiteFooter({ reveal = false }: { reveal?: boolean }) {
+export function SimpleSiteFooter({ reveal = false, markOnly = false }: {
+  reveal?: boolean;
+  markOnly?: boolean;
+}) {
   const footerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -49,21 +53,25 @@ export function SimpleSiteFooter({ reveal = false }: { reveal?: boolean }) {
       className={`simple-site-footer${reveal ? " simple-site-footer-reveal" : ""}`}
     >
       <div className="simple-site-footer-inner">
-        <PixelHoverMark text="atom ctrl" className="simple-site-footer-wordmark relative" />
-        <nav className="simple-site-footer-links" aria-label="Footer navigation">
-          {footerLinks.map((link) => (
-            <Link href={link.href} key={link.href}>
-              {link.label}
-            </Link>
-          ))}
-          <a href={CONTACT_URL} target="_blank" rel="noreferrer" aria-label="Let&apos;s talk (opens in a new tab)">
-            Let&apos;s talk
-          </a>
-        </nav>
-        <div className="simple-site-footer-bottom">
-          <p>designer aditya &amp; co designer supriya</p>
-          <p>all rights reserved © 2026</p>
-        </div>
+        {markOnly ? <div className={`${GeistPixelCircle.className} simple-site-footer-wordmark`}>atom ctrl</div> : (
+          <>
+            <PixelHoverMark text="atom ctrl" className="simple-site-footer-wordmark relative" />
+            <nav className="simple-site-footer-links" aria-label="Footer navigation">
+              {footerLinks.map((link) => (
+                <Link href={link.href} key={link.href}>
+                  {link.label}
+                </Link>
+              ))}
+              <a href={CONTACT_URL} target="_blank" rel="noreferrer" aria-label="Let&apos;s talk (opens in a new tab)">
+                Let&apos;s talk
+              </a>
+            </nav>
+            <div className="simple-site-footer-bottom">
+              <p>Co-designed by Aditya Prasad Panigrahi and Supriya Nayak</p>
+              <p>all rights reserved © 2026</p>
+            </div>
+          </>
+        )}
       </div>
     </footer>
   );

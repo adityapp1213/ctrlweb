@@ -1,0 +1,30 @@
+import { notFound } from "next/navigation";
+import { getBlogArticle } from "@/lib/blog-article";
+import { getBlogConfig, researchOrder } from "@/lib/research";
+import { createArticleJsonLd, createArticleMetadata, serializeJsonLd } from "@/lib/seo";
+import { SiteShell } from "../../site-shell";
+import { ResearchArticle } from "./research-article";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return researchOrder.map(slug => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const config = getBlogConfig((await params).slug) ?? notFound();
+  return createArticleMetadata(config.seo);
+}
+
+export default async function ArticlePage({ params }: Props) {
+  const config = getBlogConfig((await params).slug) ?? notFound();
+  const article = await getBlogArticle(config.sourceFile);
+  return (
+    <SiteShell page="research">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: serializeJsonLd(createArticleJsonLd(config.seo)),
+      }} />
+      <ResearchArticle config={config} article={article} />
+    </SiteShell>
+  );
+}

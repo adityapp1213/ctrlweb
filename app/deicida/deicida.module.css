@@ -1,0 +1,97 @@
+.layout {
+  width: min(86%, 1480px);
+  margin-inline: auto;
+  text-align: left;
+  font-size: clamp(17px, 1.12vw, 20px);
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+
+.definition {
+  width: min(100%, 560px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--bar-height));
+  padding-block: 48px calc(48px + var(--bar-height));
+  font-size: clamp(18px, 1.45vw, 22px);
+  line-height: 1.45;
+}
+
+.layout .definition h1 {
+  margin: 0 0 .35em;
+  font-size: clamp(46px, 4vw, 64px);
+  font-weight: 600;
+  letter-spacing: -.055em;
+}
+
+.sounds {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  font-size: 1.25em;
+  letter-spacing: 0;
+}
+.sounds button {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  cursor: pointer;
+}
+.sounds button:hover { color: #686760; }
+.part { margin: 1.6em 0 .55em; font-weight: 600; }
+.forms, .examples, .intro p:last-child { color: #686760; }
+.forms { font-size: .85em; }
+.forms span { white-space: nowrap; }
+.forms strong { color: #302f28; font-weight: 500; }
+.examples { margin-top: .45em; font-size: .93em; }
+.definition ol {
+  margin-top: .8em;
+  list-style: decimal outside;
+  padding-inline-start: 1.25em;
+}
+.definition li::marker { font-variant-numeric: lining-nums; }
+.copy {
+  display: grid;
+  gap: clamp(96px, 16svh, 180px);
+}
+
+.research {
+  padding-top: 10svh;
+  display: grid;
+  grid-template-columns: 44fr 50fr;
+  column-gap: 6%;
+  align-items: start;
+}
+
+.research img {
+  position: sticky;
+  top: calc(var(--bar-height) + 40px);
+  justify-self: center;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--bar-height) - 80px);
+  object-fit: contain;
+  border-radius: 20px;
+  mix-blend-mode: multiply;
+}
+
+.intro h2 {
+  font-size: var(--guide-title-size);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  font-weight: 400;
+}
+.intro > * + * { margin-top: 1em; }
+.intro p:first-of-type { font-size: 1.26em; line-height: 1.32; }
+.research ol { width: 100%; margin: 0; }
+.research li p + p + p { margin-top: .85em; }
+
+@media (max-width: 960px) {
+  .layout { width: min(88%, 640px); }
+  .research { grid-template-columns: 1fr; gap: 32px; }
+  .research img { position: static; max-height: min(64vw, 340px); }
+}

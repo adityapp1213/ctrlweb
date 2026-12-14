@@ -9,10 +9,10 @@ const members = [
     id: "aditya",
     route: "/deprecated/team#aditya",
     backRoute: "/deprecated/team",
-    name: "aditya panigrahi",
+    name: "Aditya Prasad Panigrahi",
     role: "founder · chief everything officer",
-    image: "/assets/chintu1.svg",
-    alt: "aditya prasad panigrahi, founder of atom ctrl",
+    image: "/assets/aditya-mono.webp",
+    alt: "Aditya Prasad Panigrahi, founder of atom ctrl",
     links: [
       { label: "linkedin", href: "https://www.linkedin.com/in/aditya-prasad-panigrahi/", icon: "/assets/linkedin.svg" },
       { label: "github", href: "https://github.com/adityapp1213", icon: "/assets/github.svg" },
@@ -21,7 +21,7 @@ const members = [
     ],
     heading: "built close to the problem.",
     paragraphs: [
-      "I'm Aditya Panigrahi, founder of atom ctrl. Since starting the lab, I have explored, built, and shipped projects across machine learning.",
+      "I'm Aditya Prasad Panigrahi, founder of atom ctrl. Since starting the lab, I have explored, built, and shipped projects across machine learning.",
       "My current focus is World Action Models: systems that learn how actions change the world and help robots choose what to do next.",
     ],
   },
@@ -31,7 +31,7 @@ const members = [
     backRoute: "/deprecated/team",
     name: "anjali panigrahi",
     role: "adviser",
-    image: "/assets/chiku2.svg",
+    image: "/assets/anjali-mono.webp",
     alt: "anjali panigrahi, adviser to atom ctrl",
     links: [
       { label: "linkedin", href: "https://www.linkedin.com/in/anjali-panigrahi", icon: "/assets/linkedin.svg" },
