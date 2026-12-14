@@ -1,0 +1,51 @@
+.notice {
+  position: fixed;
+  z-index: 20;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(360px, calc(100% - 32px));
+  padding: 20px;
+  border-radius: 22px;
+  background: #f7f5ef;
+  color: #302f28;
+  box-shadow: 0 6px 32px #2423181a, 0 0 0 1px #302f2812;
+  font-size: 16px;
+  letter-spacing: -.025em;
+  line-height: 1.4;
+}
+:global(body:has(#atom-intro:not([data-ready]))) .notice,
+:global(body:has(button[aria-controls="main-navigation"][aria-expanded="true"])) .notice { visibility: hidden; }
+.notice a, .settings { text-decoration: underline; text-underline-offset: .18em; }
+.notice div { display: flex; gap: 8px; margin-top: 16px; }
+.notice button, .settings { cursor: pointer; }
+.notice button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 13px;
+  background: #e9e7df;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+.notice button:last-child { background: #24241f; color: white; }
+.notice button:hover { opacity: .85; }
+@media (max-width: 480px) {
+  .notice { padding: 16px; font-size: 15px; }
+  .notice div { margin-top: 12px; }
+}
+@media (max-height: 480px) {
+  :global(body:has(input:focus)) .notice { display: none; }
+}
+@media (max-width: 740px) {
+  :global(body:has(main form #email)) .notice {
+    position: static;
+    margin: 0 auto;
+    width: 100%;
+    max-width: none;
+    background: #eae8df;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 20px 24px max(20px, env(safe-area-inset-bottom));
+  }
+  :global(body:has(main form #email)) .notice button:first-child { background: #f7f5ef; }
+}

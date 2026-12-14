@@ -16,5 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/assets/about-trees.png", ...team.map(person => person.portrait),
     ].map(absoluteUrl) },
     { url: absoluteUrl("/deicida"), images: [absoluteUrl(terrain.src)] },
+    { url: absoluteUrl("/privacy-policy"), images: [absoluteUrl("/assets/cards/understand.png")] },
+    { url: absoluteUrl("/cookie-policy"), images: [absoluteUrl("/assets/cards/plan.png")] },
   ];
 }

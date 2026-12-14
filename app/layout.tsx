@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
-import { Analytics } from "@vercel/analytics/next";
+import { CookieNotice } from "@/components/site/cookies";
 import { monaSans } from "./fonts";
 import "./globals.css";
 
@@ -24,7 +24,7 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-white text-black">
         {children}
-        <Analytics />
+        <CookieNotice />
       </body>
     </html>
   );

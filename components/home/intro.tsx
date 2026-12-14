@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { streamRoot } from "./stream";
 import { GeistPixelCircle } from "geist/font/pixel";
 import styles from "./intro.module.css";
@@ -24,7 +25,7 @@ export function Intro() {
       <div id="atom-intro" className={styles.intro} aria-hidden="true">
         <span className={GeistPixelCircle.className}>atom</span>
       </div>
-      <script dangerouslySetInnerHTML={{ __html: preloadStream }} />
+      <Script id="atom-preload-stream">{preloadStream}</Script>
     </>
   );
 }

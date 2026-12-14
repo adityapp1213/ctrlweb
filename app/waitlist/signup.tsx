@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { joinWaitlist } from "@/lib/waitlist";
 
 export function Signup() {
@@ -36,6 +37,7 @@ export function Signup() {
               onChange={event => { event.currentTarget.defaultValue = event.currentTarget.value; }} />
             <button disabled={pending}>{pending ? "Joining…" : "Join waitlist"}</button>
             {result && <small role="alert">{result}</small>}
+            <small>We’ll email you about early access. <Link className="underline underline-offset-2" href="/privacy-policy">Privacy Policy</Link></small>
           </form>
         </>
       )}

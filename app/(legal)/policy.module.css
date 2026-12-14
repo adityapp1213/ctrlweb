@@ -1,0 +1,30 @@
+.policy {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(48px, 7vw, 108px) 24px;
+  text-align: left;
+  font-weight: 400;
+  font-size: clamp(17px, 1.25vw, 21px);
+  line-height: 1.55;
+  letter-spacing: -.022em;
+  text-wrap: pretty;
+}
+.policy h1, .policy h2 {
+  font-weight: 400;
+  letter-spacing: -.05em;
+  line-height: 1.1;
+}
+article.policy h1 { margin: 0; font-size: clamp(40px, 4vw, 64px); }
+.policy time {
+  display: block;
+  margin: 12px 0 40px;
+  font-size: .88em;
+  color: #66655d;
+}
+.policy h2 { margin: 2em 0 .5em; font-size: 1.45em; }
+.policy p + p { margin-top: 1em; }
+.policy a { text-decoration: underline; text-underline-offset: .18em; }
+.policy dt { font-weight: 550; margin: 1.25em 0 .25em; }
+.policy dd { margin: 0; }
+.policy code { font-size: .9em; overflow-wrap: anywhere; }
+.policy h2[id] { scroll-margin-top: 120px; }

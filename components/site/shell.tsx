@@ -10,7 +10,7 @@ import { Navigation } from "./nav";
 export function SiteShell({ children, page = "home", slug }: {
   children: React.ReactNode;
   slug?: string;
-  page?: "home" | "research" | "about" | "deicida";
+  page?: "home" | "research" | "about" | "deicida" | "legal";
 }) {
   const interior = page !== "home";
   return (
@@ -26,10 +26,10 @@ export function SiteShell({ children, page = "home", slug }: {
             <Link href="/deicida" aria-current={page === "deicida" ? "page" : undefined}>Deicida</Link>
           </Navigation>
         </header>
-        <SiteSchema page={page} slug={slug} />
+        {page !== "legal" && <SiteSchema page={page} slug={slug} />}
         {children}
-        <Faq page={page} />
-        <Contact />
+        {page !== "legal" && <Faq page={page} />}
+        {page !== "legal" && <Contact />}
         <div className={styles.footerDetails}>
           <div>
             <h2>Join the waitlist to get earlier access to the model.</h2>
@@ -50,8 +50,8 @@ export function SiteShell({ children, page = "home", slug }: {
           </nav>
           <nav aria-label="Legal inquiries">
             <h3>Legal</h3>
-            <a href="mailto:aditya@atomctrl.com?subject=Privacy%20Policy">Privacy Policy</a>
-            <a href="mailto:aditya@atomctrl.com?subject=Cookie%20Policy">Cookie Policy</a>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/cookie-policy">Cookie Policy</Link>
           </nav>
           <p>Co-designed by Aditya Prasad Panigrahi and Supriya Nayak<br />© 2026 Atom Ctrl. All rights reserved.</p>
         </div>

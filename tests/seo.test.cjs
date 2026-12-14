@@ -69,5 +69,9 @@ test("built pages have working links, section references and distinct social car
       }
     }
   }
-  assert.equal(pages.size, researchOrder.length + 4);
+  for (const path of ["/privacy-policy", "/cookie-policy"]) {
+    assert.ok(pages.has(SITE_URL + path));
+    assert.ok(read("index.html").includes('href="' + path + '"'));
+  }
+  assert.equal(pages.size, researchOrder.length + 6);
 });
