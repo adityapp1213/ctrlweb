@@ -1,0 +1,81 @@
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh;
+  padding: clamp(14px, 1.6vw, 32px);
+  background: #f7f5ef;
+  color: #24241f;
+  letter-spacing: -.035em;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2vw 6vw 2vw 4vw;
+  gap: 64px;
+}
+.panel > a:first-child {
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: -.08em;
+}
+.panel > a:last-child {
+  color: #605f57;
+  font-size: 16px;
+}
+.panel > a:last-child:hover { text-decoration: underline; }
+.panel section { width: min(100%, 460px); margin-inline: auto; }
+.panel h1 {
+  font-size: clamp(36px, 4vw, 62px);
+  letter-spacing: -.065em;
+  line-height: 1.05;
+  font-weight: 400;
+}
+.panel p {
+  margin-top: 18px;
+  max-width: 34ch;
+  color: #605f57;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.panel form { display: grid; gap: 12px; margin-top: 40px; }
+.panel input, .panel button {
+  border-radius: 16px;
+  padding: 17px 20px;
+  font-size: 18px;
+  letter-spacing: -.035em;
+}
+.panel input { min-width: 0; background: #eae8df; }
+.panel button { background: #1d1d19; color: white; cursor: pointer; }
+.panel button:disabled { opacity: .7; cursor: wait; }
+.art {
+  display: grid;
+  place-items: center;
+  background: center / cover url(/waitlist.png);
+  border-radius: 28px;
+  color: white;
+  font-size: 8vw;
+  line-height: 1;
+  letter-spacing: -.075em;
+  white-space: nowrap;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 32%);
+}
+@media (max-width: 740px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(140px, 32svh, 300px) 1fr;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .art { grid-row: 1; border-radius: 20px; font-size: min(15vw, 88px); }
+  .panel { padding: clamp(28px, 5svh, 48px) 10px 0; gap: 24px; }
+  .panel > a:first-child { display: none; }
+  .panel > a:last-child { align-self: center; padding: 12px; }
+  .panel h1 { font-size: clamp(32px, 9.5vw, 44px); }
+  .panel p { margin-top: 12px; font-size: 17px; }
+  .panel form { margin-top: 26px; gap: 10px; }
+  .panel label { font-size: 15px; }
+  .panel input, .panel button { padding: 15px 16px; font-size: 17px; }
+  .panel input { scroll-margin-block: 24px 100px; }
+}

@@ -6,7 +6,6 @@ import { Contact } from "./contact";
 import { Footer } from "./footer";
 import styles from "./shell.module.css";
 import { Navigation } from "./nav";
-import { WaitlistButton } from "./waitlist";
 
 export function SiteShell({ children, page = "home", slug }: {
   children: React.ReactNode;
@@ -34,7 +33,7 @@ export function SiteShell({ children, page = "home", slug }: {
         <div className={styles.footerDetails}>
           <div>
             <h2>Join the waitlist to get earlier access to the model.</h2>
-            {interior ? <Link href="/#waitlist-email">Join waitlist</Link> : <WaitlistButton />}
+            <Link href="/waitlist">Join waitlist</Link>
           </div>
           <nav aria-label="Footer navigation">
             <h3>Navigation</h3>

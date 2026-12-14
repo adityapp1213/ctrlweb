@@ -1,36 +1,24 @@
 "use client";
 
-import { useState } from "react";
-import { joinWaitlist } from "@/lib/waitlist";
+import { useRouter } from "next/navigation";
 import styles from "./shell.module.css";
 
-export function WaitlistButton() {
-  return (
-    <button type="button" onClick={() => document.getElementById("waitlist-email")?.focus()}>
-      Join waitlist
-    </button>
-  );
-}
-
 export function Waitlist() {
-  const [label, setLabel] = useState("Join waitlist");
+  const router = useRouter();
   return (
-    <form className={styles.waitlist} onSubmit={async (event) => {
+    <form className={styles.waitlist} action="/waitlist" onSubmit={(event) => {
       event.preventDefault();
-      const data = new FormData(event.currentTarget);
-      setLabel("Joining…");
+      const email = event.currentTarget.querySelector("input")!.value.trim();
       try {
-        setLabel(await joinWaitlist(data));
+        sessionStorage.setItem("waitlist-prefill", email);
       } catch {
-        setLabel("Try again");
+        // Visitors with storage disabled can enter their address on the next page.
       }
+      router.push("/waitlist");
     }}>
-      <input id="waitlist-email" name="email" type="email" required maxLength={254} autoComplete="email"
-        aria-label="Email" placeholder="Email" readOnly={label === "Joining…"}
-        onChange={() => setLabel("Join waitlist")} />
-      <button disabled={label === "Joining…" || label === "Joined"} aria-live="polite">
-        {label}
-      </button>
+      <input id="waitlist-email" type="email" required maxLength={254} autoComplete="email"
+        aria-label="Email" placeholder="Email" />
+      <button>Join waitlist</button>
     </form>
   );
 }

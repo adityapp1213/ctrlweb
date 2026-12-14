@@ -11,6 +11,9 @@
     "typecheck": "tsc --noEmit --incremental false"
   },
   "dependencies": {
+    "@neon/config": "^1.14.20",
+    "@neon/env": "^2.1.23",
+    "@neondatabase/serverless": "^1.2.2",
     "@vercel/analytics": "^2.0.1",
     "geist": "^1.7.2",
     "hls.js": "^1.7.5",

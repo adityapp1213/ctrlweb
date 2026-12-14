@@ -1,24 +1,20 @@
 "use server";
 
-import { createHash } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { neon } from "@neondatabase/serverless";
 
-export async function joinWaitlist(data: FormData) {
-  const email = String(data.get("email") ?? "").trim().toLowerCase();
+export async function joinWaitlist(_previous: string, data: FormData) {
+  const value = data.get("email");
+  const email = typeof value === "string" ? value.trim().toLowerCase() : "";
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return "Invalid email";
+    return "Enter a valid email address.";
   }
 
-  const directory = join(process.cwd(), ".waitlist");
-  const id = createHash("sha256").update(email).digest("hex");
   try {
-    await mkdir(directory, { recursive: true, mode: 0o700 });
-    await writeFile(join(directory, id + ".json"), JSON.stringify({
-      email, joinedAt: new Date().toISOString(),
-    }), { flag: "wx", mode: 0o600 });
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "EEXIST") return "Try again";
+    const sql = neon(process.env.DATABASE_URL!);
+    await sql`INSERT INTO atom_private.waitlist (email) VALUES (${email})
+              ON CONFLICT (email) DO NOTHING`;
+    return "Joined";
+  } catch {
+    return "We couldn’t save your email. Please try again.";
   }
-  return "Joined";
 }
