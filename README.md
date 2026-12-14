@@ -209,12 +209,6 @@ pretty simple:
 3. if you want the actual ml / research stuff, you jump into the research
 4. if you want updates or access, you hit the lets talk
 
-## branding notes
-
-- site metadata points to `https://atomctrl.com`
-- favicon and manifest icons use `public/assets/atom-mark-favicon.png`
-- the visible wordmark uses Geist Pixel Circle
-- the font is loaded locally from `public/fonts/`
 
 
 
