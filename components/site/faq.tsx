@@ -195,7 +195,7 @@ export function Faq({ page }: { page: keyof typeof questionsByPage }) {
           <details name="home-faq" key={question} open={index === 0}>
             <summary>{question}</summary>
             {answer.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            {href && <a href={href}>{link} <span aria-hidden="true">↗</span></a>}
+            {href && <a href={href}>{link}<span className="link-arrow" aria-hidden="true"> ↗</span></a>}
           </details>
         ))}
       </div>

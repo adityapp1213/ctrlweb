@@ -44,7 +44,7 @@ export default function AboutPage() {
           {team.map(person => (
             <article key={person.name} id={person.id}>
               <Image src={person.portrait} width={500} height={500} alt={`${person.name}, ${person.role.toLowerCase()} at Atom Ctrl`} unoptimized />
-              <h3><a href={person.profile} aria-label={`${person.name} on LinkedIn`}>{person.name} <span aria-hidden="true">↗</span></a></h3>
+              <h3><a href={person.profile} aria-label={`${person.name} on LinkedIn`}>{person.name}<span className="link-arrow" aria-hidden="true"> ↗</span></a></h3>
               <p>{person.role}</p>
               <p>{person.bio}</p>
             </article>

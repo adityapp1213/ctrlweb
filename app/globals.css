@@ -182,3 +182,7 @@
     font-size: clamp(2.7rem, 12vw, 4.5rem);
   }
 }
+
+@media (max-width: 760px) {
+  .link-arrow { display: none; }
+}

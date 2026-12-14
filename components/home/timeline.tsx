@@ -47,7 +47,7 @@ export function Timeline() {
             <h3>{title}</h3>
             <div>
               <p>{text}</p>
-              {href && <Link href={href}>{link} <span aria-hidden="true">↗</span></Link>}
+              {href && <Link href={href}>{link}<span className="link-arrow" aria-hidden="true"> ↗</span></Link>}
             </div>
           </li>
         ))}

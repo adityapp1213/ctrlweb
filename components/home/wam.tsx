@@ -36,7 +36,7 @@ export function WorldActionModel() {
               single movement to the outcome of a sequence of actions.
             </p>
             <Link href="/research/wam-0-1-dataset">
-              Explore the WAM-0.1 dataset <span aria-hidden="true">↗</span>
+              Explore the WAM-0.1 dataset<span className="link-arrow" aria-hidden="true"> ↗</span>
             </Link>
           </div>
         </div>

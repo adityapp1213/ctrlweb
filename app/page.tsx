@@ -3,6 +3,7 @@ import { SiteShell } from "@/components/site/shell";
 import { Notes } from "@/components/home/notes";
 import { Mission } from "@/components/home/mission";
 import { Film } from "@/components/home/film";
+import { Intro } from "@/components/home/intro";
 import { Waitlist } from "@/components/site/waitlist";
 import { WhyModels } from "@/components/home/why";
 import { WorldActionModel } from "@/components/home/wam";
@@ -19,6 +20,7 @@ export const metadata = createPageMetadata({
 export default function Home() {
   return (
     <SiteShell>
+      <Intro />
       <h1>Intelligence embedded<br />in the <span>world.</span></h1>
       <Waitlist />
       <p className={styles.intro}>

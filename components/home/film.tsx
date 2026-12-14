@@ -1,16 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { Pause, Play, Volume2, VolumeOff } from "lucide-react";
 import styles from "@/components/site/shell.module.css";
 
+const poster = "/assets/videos/poster.webp";
+
 export function Film() {
+  preload(poster, { as: "image", fetchPriority: "high" });
   const video = useRef<HTMLVideoElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const needsGesture = useRef(false);
+  const waitingForAudio = useRef(false);
 
   useEffect(() => {
     const container = frame.current!;
@@ -26,18 +31,15 @@ export function Film() {
       const id = ++attempt;
       pending = true;
       try {
-        try {
-          await player.play();
-        } catch (error) {
+        await player.play().catch(error => {
           if (id !== attempt || userPaused.current) return;
-          // Scrolling alone may not authorize audio on a first visit.
-          if (!(error instanceof DOMException) || error.name !== "NotAllowedError" || player.muted) {
-            throw error;
-          }
+          // A wheel or swipe can scroll the page without granting audio permission.
+          if (error.name !== "NotAllowedError" || player.muted) throw error;
+          waitingForAudio.current = true;
           player.muted = true;
           setMuted(true);
-          await player.play();
-        }
+          return player.play();
+        });
       } catch {
         if (id === attempt) needsGesture.current = true;
       } finally {
@@ -71,13 +73,25 @@ export function Film() {
       hasScrolled = true;
       schedule();
     }
+    function restoreAudio(event: MouseEvent | KeyboardEvent) {
+      if (!waitingForAudio.current || !event.isTrusted || event.defaultPrevented) return;
+      if (event.target instanceof Element && event.target.closest("video, button, input, a, summary")) return;
+      if (event instanceof KeyboardEvent && !["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(event.key)) return;
+      waitingForAudio.current = false;
+      player.muted = false;
+      setMuted(false);
+    }
     update();
+    window.addEventListener("click", restoreAudio);
+    window.addEventListener("keydown", restoreAudio);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", schedule);
     motion.addEventListener("change", schedule);
     return () => {
       attempt++;
       cancelAnimationFrame(tick);
+      window.removeEventListener("click", restoreAudio);
+      window.removeEventListener("keydown", restoreAudio);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", schedule);
       motion.removeEventListener("change", schedule);
@@ -85,20 +99,25 @@ export function Film() {
   }, []);
 
   function toggleMute() {
-    setMuted(current => !current);
+    waitingForAudio.current = false;
+    const player = video.current!;
+    player.muted = !player.muted;
+    setMuted(player.muted);
   }
 
   function togglePlay() {
     const player = video.current!;
     userPaused.current = !player.paused;
-    if (player.paused) player.play().catch(() => setPlaying(false));
-    else player.pause();
+    if (player.paused) {
+      if (waitingForAudio.current) toggleMute();
+      player.play().catch(() => setPlaying(false));
+    } else player.pause();
   }
 
   return (
     <div className={styles.frame} ref={frame}>
       <video ref={video} src="/assets/videos/YouKnew.mp4" aria-label="Atom Ctrl film"
-        muted={muted} loop playsInline preload="auto"
+        poster={poster} muted={muted} loop playsInline preload="auto"
         onClick={() => needsGesture.current ? togglePlay() : toggleMute()}
         onPlaying={() => {
           needsGesture.current = false;
