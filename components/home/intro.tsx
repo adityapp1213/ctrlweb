@@ -6,7 +6,7 @@ const firstVisit = `
 (() => {
   // Start the first media requests while the player code is still arriving.
   if (window.MediaSource?.isTypeSupported('video/mp4; codecs="avc1.640028, mp4a.40.2"')) {
-    for (const file of ["film.m3u8", "init.mp4", "film0.m4s"]) {
+    for (const file of ["film.m3u8", "init.mp4", "film0.m4s", "film1.m4s", "film2.m4s"]) {
       const link = document.createElement("link");
       link.rel = "preload";
       link.as = "fetch";
@@ -26,7 +26,7 @@ const firstVisit = `
   intro.firstElementChild.animate([{opacity: .45}, {opacity: 1}], 420);
   const events = new AbortController();
   // Never trap visitors behind the intro on a failed or very slow connection.
-  const timeout = setTimeout(reveal, 8000);
+  const timeout = setTimeout(reveal, 12000);
   function reveal() {
     clearTimeout(timeout);
     events.abort();

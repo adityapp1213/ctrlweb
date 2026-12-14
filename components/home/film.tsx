@@ -25,8 +25,7 @@ export function Film() {
     const mobile = window.matchMedia("(max-width: 760px)");
     let attached = false;
     let revealed = false;
-    let buffering = false;
-    let bufferTimer = 0;
+    let buffering = true;
     let attempt = 0;
     let pending = false;
     let tick = 0;
@@ -53,8 +52,8 @@ export function Film() {
 
     function checkBuffer() {
       if (revealed || player.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) return;
-      // Slow starts get a second segment of runway before playback.
-      if (!player.buffered.length || player.buffered.end(0) < (buffering ? 3 : 1)) return;
+      // The first three segments contain just over six seconds of playable media.
+      if (buffering && (!player.buffered.length || player.buffered.end(0) < 6)) return;
       revealed = true;
       buffering = false;
       clearTimeout(bufferTimer);
@@ -94,22 +93,19 @@ export function Film() {
     }
     const readiness = ["canplay", "playing", "progress", "loadeddata", "timeupdate"];
     for (const event of readiness) player.addEventListener(event, checkBuffer);
-    const detach = attachStream(player, (slowStart) => {
+    // Some native players limit preloading until playback begins.
+    const bufferTimer = window.setTimeout(() => {
+      buffering = false;
+      checkBuffer();
+      schedule();
+    }, 12000);
+    const detach = attachStream(player, () => {
       attempt++;
       pending = false;
       attached = true;
-      buffering = slowStart && !revealed && player.paused;
-      clearTimeout(bufferTimer);
-      if (buffering) {
-        bufferTimer = window.setTimeout(() => {
-          buffering = false;
-          checkBuffer();
-          schedule();
-        }, 2500);
-      }
       needsGesture.current = false;
       schedule();
-    });
+    }, checkBuffer);
     schedule();
     window.addEventListener("click", restoreAudio);
     window.addEventListener("keydown", restoreAudio);

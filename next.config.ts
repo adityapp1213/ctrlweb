@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/assets/videos/stream/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
+      },
+      {
         source: "/assets/videos/stream/:name.m4s",
         headers: [{ key: "Content-Type", value: "video/iso.segment" }],
       },

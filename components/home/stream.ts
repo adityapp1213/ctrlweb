@@ -1,7 +1,7 @@
 const playlist = "/assets/videos/stream/film.m3u8";
 const original = "/assets/videos/YouKnew.mp4";
 
-export function attachStream(player: HTMLVideoElement, onSource: (slowStart: boolean) => void) {
+export function attachStream(player: HTMLVideoElement, onSource: () => void, onBuffer: () => void) {
   let disposed = false;
   let fallback = false;
   let client: import("hls.js").default | undefined;
@@ -14,7 +14,7 @@ export function attachStream(player: HTMLVideoElement, onSource: (slowStart: boo
     client = undefined;
     player.src = original;
     if (position) player.currentTime = position;
-    onSource(false);
+    onSource();
   }
 
   async function connect() {
@@ -26,19 +26,16 @@ export function attachStream(player: HTMLVideoElement, onSource: (slowStart: boo
       const { default: Hls } = await import("hls.js/light");
       if (disposed) return;
       if (!Hls.isSupported()) return playOriginal();
-      client = new Hls({ maxBufferLength: 30, startFragPrefetch: true });
-      const started = performance.now();
-      client.once(Hls.Events.FRAG_BUFFERED, () => {
-        if (!disposed && !fallback) onSource(performance.now() - started > 1500);
-      });
+      // Keep fetching through the end of this 40-second film while it plays.
+      client = new Hls({ maxBufferLength: 45, startFragPrefetch: true });
+      client.on(Hls.Events.FRAG_BUFFERED, onBuffer);
       client.on(Hls.Events.ERROR, (_, data) => {
         if (data.fatal) playOriginal();
       });
       client.attachMedia(player);
       client.loadSource(playlist);
-      return;
     }
-    onSource(false);
+    onSource();
   }
 
   void connect().catch(playOriginal);
